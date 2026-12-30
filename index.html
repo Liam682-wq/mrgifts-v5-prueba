@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Mr Gifts Administración · PRUEBA 5.0</title>
+<title>Mr Gifts Administración · PRUEBA 5.1</title>
 <style>
 :root{--esp:#ffffff;--pend:#cdbff0;--prc:#fde68a;--arm:#d9f99d;--emp:#86efac;--ent:#7dd3fc;--cer:#fca5a5;--bg:#f4f5f7;--rojo:#b91c1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -158,6 +158,9 @@ h3.sec{margin:14px 2px 8px;font-size:16px}
 .v5grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v5grid>div{background:#42354e;border:1px solid #605268;padding:9px;border-radius:9px}.v5grid strong{display:block;font-size:23px}
 .v5actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v5actions .btn{flex:1;min-width:125px;margin:4px 0}.v5card{background:#fff;border:1px solid #ddd;border-radius:13px;padding:12px;margin:10px 0}.v5card h4{margin:0 0 10px;font-size:17px}.v5card input:not([type=checkbox]),.v5card select,.v5modal input:not([type=checkbox]),.v5modal select{box-sizing:border-box;width:100%;padding:10px;border:1px solid #aaa;border-radius:8px;margin:4px 0 8px;background:#fff;font-size:16px;min-width:0}.v5modal label{display:block;margin-top:7px;font-weight:600}.v5check{display:flex!important;align-items:flex-start;gap:8px;margin:8px 0;font-size:14px;font-weight:400!important}.v5check input{margin-top:3px;min-width:20px;width:20px;height:20px}
 .v5stock{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 4px;border:0;border-bottom:1px solid #eee;background:#fff;text-align:left;font-size:14px}.v5stock>span:first-child{min-width:0;overflow-wrap:anywhere}.v5stock small,.v5line small{display:block;color:#646464;font-size:12px;margin-top:3px}.v5numbers{text-align:right;flex:0 0 112px}.v5numbers>b{font-size:20px}.v5line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}.v5line span{white-space:nowrap;font-weight:bold}.v5warn{background:#fff2d3;border:1px solid #e6ca88;border-radius:8px;padding:7px;font-size:13px;margin:5px 0}.v5planrow{display:grid;grid-template-columns:minmax(0,1fr) 68px 36px;gap:6px;align-items:center}.v5planrow button{border:1px solid #ddd;border-radius:8px;padding:9px;background:#fff}.v5modal{max-height:88vh;overflow:auto}.v5modal .nota{font-size:13px}
+ 
+.v51head{display:flex;justify-content:space-between;align-items:center;padding:8px 0 12px}.v51head h2{font-size:26px;margin:2px 0}.v51head small{font-size:11px;color:#64748b;letter-spacing:.03em}.v51refresh,.v51back{border:1px solid #dedfe2;border-radius:9px;padding:9px;background:white;font-weight:600}.v51back{margin:10px 0}.v51kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 18px}.v51kpi>div{background:#f4f5f7;border:1px solid #e1e2e4;border-radius:12px;padding:10px}.v51kpi b,.v51stats b{display:block;font-size:24px}.v51kpi small,.v51stats small{font-size:11px;color:#5a616a}.v51tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.v51tile{position:relative;display:flex;align-items:flex-start;flex-direction:column;min-height:132px;gap:8px;text-align:left;border:1px solid #dfdfe2;border-radius:14px;padding:13px;background:#fff;color:#172026;box-shadow:0 1px 2px #0000000a}.v51tile b{font-size:17px}.v51tile small{color:#5e6470;font-size:12px}.v51icon{display:grid;place-items:center;width:35px;height:35px;font-size:25px;font-weight:bold;border-radius:10px;background:#e6edf0;color:#34515e}.v51-in .v51icon{background:#dcefe5;color:#206547}.v51-out .v51icon{background:#fbe8dc;color:#9d4a23}.v51-qr .v51icon{background:#ece6f9;color:#6645a0}.v51-count .v51icon{background:#e0eaf9;color:#285e9c}.v51-supply .v51icon{background:#fff1ce;color:#986500}.v51chev{position:absolute;right:10px;top:12px;color:#858b93;font-size:21px}.v51tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.v51tools .btn{flex:1}.v51section h3{margin:4px 0;font-size:22px}.v51section p{margin:4px 0 12px;color:#626975}.v51primary{width:100%;margin:6px 0}.v51seg{display:flex;gap:5px;margin:7px 0}.v51seg button{flex:1;font-size:12px;background:#fff;border:1px solid #d3d6d9;border-radius:8px;padding:8px 3px}.v51seg button.active{background:#263b46;color:white;border-color:#263b46}.v51alert{color:#a74018!important}.v51positive{color:#196b43}.v51stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.v51stats div{background:#f1f4f5;padding:10px;border-radius:9px}.v5modal label[hidden]{display:none!important}.v5card .btn{margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -171,7 +174,7 @@ h3.sec{margin:14px 2px 8px;font-size:16px}
 /* ================= CONFIGURACIÓN (datos públicos) ================= */
 const SUPABASE_URL = 'https://lpbrddphsuvxnssgszkb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_ZTb7eylsX1Qc81AVZoJ5bQ_hYe5zaNT';
-const VERSION = '5.0 · PRUEBA';
+const VERSION = '5.1 · PRUEBA';
 
 // Estados que ve el equipo (mezcla de lo que dice la hoja por colores y lo que se aprobó en la app)
 const ESTADO = {
@@ -352,7 +355,7 @@ function pantallaNombre(){
 function armarCascaron(){
   S.tab='pedidos';
   $('#app').innerHTML=`
-  <header id="cab"><div class="tit"><b>Mr Gifts · PRUEBA 5.0</b><small id="sub"></small></div>
+  <header id="cab"><div class="tit"><b>Mr Gifts · PRUEBA 5.1</b><small id="sub"></small></div>
     <button data-act="refresh" aria-label="Actualizar">⟳</button><button data-act="menu" aria-label="Menú">⋮</button></header>
   <div id="off" hidden></div>
   <nav class="tabs"><button data-act="tab" data-tab="pedidos" class="on">Pedidos</button><button data-act="tab" data-tab="calendario">Calendario</button><button data-act="tab" data-tab="inventario">Inventario</button></nav>
@@ -423,7 +426,7 @@ function scriptListo(){ return /^https:\/\/script\.google\.com\//.test(SYNC_URL)
 let v5Handshake=false;
 async function llamarScript(cuerpo){
   if(!scriptListo())throw new Error('Configura la URL /exec del script de PRUEBA');
-  if(!v5Handshake){const check=await fetch(SYNC_URL,{cache:'no-store'});let x;try{x=await check.json();}catch(e){throw new Error('URL incorrecta: no corresponde al prototipo v5.0. No se envió ninguna orden.');}if(x.prototipo!=='MRG5P')throw new Error('URL incorrecta: no corresponde al prototipo. No se envió ninguna orden.');v5Handshake=true;}
+  if(!v5Handshake){const check=await fetch(SYNC_URL,{cache:'no-store'});let x;try{x=await check.json();}catch(e){throw new Error('URL incorrecta: no corresponde al prototipo v5.0. No se envió ninguna orden.');}if(x.prototipo!=='MRG5P'||x.version!=='5.1-prueba')throw new Error('Publica primero el script 5.1 de prueba. No se envió ninguna orden.');v5Handshake=true;}
 
   const ses=await sb.auth.getSession(); const token=ses.data&&ses.data.session?ses.data.session.access_token:'';
   const resp=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:token,prototipo:'MRG5P'},cuerpo))});
@@ -508,7 +511,7 @@ function renderCalendario(){
 }
 function renderTodo(){
   if(!$('#cab')) return;
-  renderCab(); renderSync(); renderLista(); if(S.tab==='calendario') renderCalendario();
+  renderCab(); renderSync(); renderLista(); if(S.tab==='calendario') renderCalendario(); if(S.tab==='inventario'&&$('#v5-msg')&&$('#modal').hidden) v5Load();
   if(S.detalleId) renderDetalle(true);
 }
 
@@ -802,66 +805,107 @@ function exportar(){
 }
 
 /* ============== INVENTARIO V5P: prueba, sin tocar producción ============== */
-const V={data:null,busy:false,filter:'',tipo:'',only:false,plan:null,moving:null,scanner:null,stream:null,scanActive:false,request:null};
+const V={data:null,busy:false,filter:'',tipo:'',only:false,plan:null,moving:null,scanner:null,stream:null,scanActive:false,request:null,block:"",qr:null};
 const v5num=x=>x==null?'—':Number(x).toLocaleString('es-BO');
 const v5url='https://docs.google.com/spreadsheets/d/1A2oO1WIDDsBNObZ8TXIyY6NuvTIvqj7wwCAPTzIp0wM/edit#gid=51710201';
 async function v5Call(accion,datos={}){
  const r=await llamarScript(Object.assign({accion},datos));if(!r.ok)throw new Error(r.error||'No se pudo completar');return r;
 }
+const V51_BLOCKS=[
+ ['stock','Existencias','Materia prima e insumos','▦'],
+ ['in','Entradas','Recepción de materiales','↘'],
+ ['out','Salidas','Retiros y consumos','↗'],
+ ['qr','Escanear QR','Cajas y ubicaciones','▣'],
+ ['count','Recuento','Verificación física','✓'],
+ ['supply','Abastecimiento','Alertas y reposición','!']
+];
 function v5Shell(){
  const el=$('#v-inventario');if(!el)return;
- el.innerHTML=`<div class="v5hero"><small>SOLO PRUEBAS • NOVIEMBRE 2026</small><h2>Inventario</h2><p>Existencias ficticias, reservas y movimientos.</p><div class="v5grid" id="v5-kpis"></div></div>
- <div class="v5actions"><button class="btn neg" data-act="v5-mov">Registrar movimiento</button><button class="btn" data-act="v5-scan">Escanear QR</button><button class="btn" data-act="v5-load">Actualizar inventario</button></div>
+ const current=V51_BLOCKS.find(x=>x[0]===V.block);
+ el.innerHTML=`<div class="v51head"><div><small>MR GIFTS · PRUEBA 5.1</small><h2>Inventario</h2></div><button class="v51refresh" data-act="v5-load" aria-label="Actualizar inventario">↻ Actualizar</button></div>
  <div class="nota" id="v5-msg"></div>
- <div class="v5card"><h4>Consumir por pedido</h4><select id="v5-pedido"><option value="">Seleccionar pedido</option>${S.pedidos.map(p=>`<option value="${esc(p.codigo)}">${esc(p.codigo)} · ${esc(ESTADO[efectivo(p)].t)}</option>`).join('')}</select><div class="v5actions"><button class="btn" data-act="v5-plan-select">Confirmar insumos</button><button class="btn" data-act="v5-reconcile">Conciliar inventario por colores</button></div><button class="btn" data-act="v5-cancel">Cancelar seguimiento / liberar reserva</button><small>Rojo = cerrado y pagado; no cancela el pedido.</small></div>
- <div class="v5card"><h4>Catálogo</h4><input type="search" id="v5-q" placeholder="Buscar código o artículo" value="${esc(V.filter)}"><select id="v5-tipo"><option value="">Todos</option><option value="MP">Materia prima</option><option value="INS">Insumos</option></select><label class="v5check"><input id="v5-only" type="checkbox" ${V.only?'checked':''}> Solo alertas</label><div id="v5-stock"></div></div>
- <div class="v5card"><h4>Cajas de prueba</h4><div id="v5-cajas"></div></div>
- <div class="v5card"><h4>Reservas activas</h4><div id="v5-res"></div></div>
- <div class="v5card"><h4>Movimientos recientes</h4><div id="v5-movs"></div></div>
- <div class="v5card"><h4>Informes y revisión</h4><div id="v5-alertas"></div><div class="v5actions"><button class="btn neg" data-act="v5-mail" data-txt="Enviar informe de prueba">Enviar informe PDF + CSV</button><button class="btn" data-act="v5-sheet">Abrir inventario formal</button><a class="btn" href="${v5url}" target="_blank" rel="noopener">Registro rápido (opcional)</a></div><small>Se enviará solo al correo configurado: mrgifts.bo@gmail.com.</small></div>`;
- $('#v5-tipo').value=V.tipo;if(V.data)v5Render();
+ ${!current?`<div class="v51kpi" id="v5-kpis"></div><div class="v51tiles">${V51_BLOCKS.map(([id,label,desc,icon])=>`<button class="v51tile v51-${id}" data-act="v51-block" data-block="${id}"><span class="v51icon">${icon}</span><b>${label}</b><small>${desc}</small><span class="v51chev">›</span></button>`).join('')}</div>
+ <div class="v51tools"><button class="btn" data-act="v5-sheet">Ver hoja de inventario</button><button class="btn" data-act="v5-mail" data-txt="Enviar informe de prueba">Enviar informe por correo</button></div>`:
+ `<button class="v51back" data-act="v51-block" data-block="">‹ Todos los bloques</button><div class="v51section"><h3>${current[1]}</h3><p>${current[2]}</p></div><div id="v51-content"></div>`}`;
+ if(V.data)v5Render();
 }
 function v5StockRender(){
  const el=$('#v5-stock');if(!el||!V.data)return;
  const q=norm(V.filter);
  const rows=V.data.items.filter(i=>(!V.tipo||i.tipo===V.tipo)&&(!q||norm(i.sku+' '+i.desc).includes(q))&&(!V.only||i.estado!=='DISPONIBLE'));
- el.innerHTML=rows.map(i=>`<button class="v5stock" data-act="v5-item" data-sku="${esc(i.sku)}"><span><b>${esc(i.sku)}</b> · ${esc(i.desc)}<small>${esc(i.estado)} · ${esc(i.loc)} · margen ${Math.round(i.margin*100)}%</small></span><span class="v5numbers"><b>${v5num(i.disp)}</b><small>${v5num(i.fis)} físico · ${v5num(i.reservado)} reservado<br>${v5num(i.prud)} prudente</small></span></button>`).join('')||'<div class="nota">Sin resultados.</div>';
+ el.innerHTML=rows.map(i=>`<button class="v5stock" data-act="v5-item" data-sku="${esc(i.sku)}"><span><b>${esc(i.desc)}</b><small>${esc(i.sku)} · ${i.tipo==='MP'?'Materia prima':'Insumo'}</small><small class="${i.estado==='DISPONIBLE'?'':'v51alert'}">${esc(i.estado)}</small></span><span class="v5numbers"><b>${v5num(i.disp)}</b><small>disponible · ${v5num(i.fis)} físico<br>${v5num(i.reservado)} reservado</small></span></button>`).join('')||'<div class="nota">Sin resultados.</div>';
+}
+function v51Movs(rows){
+ return rows.length?rows.map(m=>`<div class="v5line"><div><b>${esc(V.data.items.find(i=>i.sku===m.sku)?.desc||m.sku)}</b><small>${esc(m.tipo)} · ${esc(m.ref||'')} · ${esc(m.motivo||'')}</small><small>${esc(m.fecha?new Date(m.fecha).toLocaleString('es-BO'):'')} · ${esc(m.usuario||'')}</small></div><span class="${m.net<0?'v51alert':'v51positive'}">${m.net>0?'+':''}${v5num(m.net)}</span></div>`).join(''):'<div class="nota">Sin movimientos registrados.</div>';
+}
+function v51PickCount(){
+ return V.data.items.filter(i=>i.fis===null).map(i=>`<button class="v5stock" data-act="v51-move" data-mode="Recuento" data-sku="${esc(i.sku)}"><span><b>${esc(i.desc)}</b><small>${esc(i.sku)}</small></span><b>Contar ›</b></button>`).join('')||'<div class="nota">Todos los artículos tienen recuento inicial.</div>';
 }
 function v5Render(){
- const d=V.data;if(!d||!$('#v5-kpis'))return;
- $('#v5-kpis').innerHTML=`<div><small>Artículos contados</small><strong>${d.items.filter(i=>i.fis!==null).length}</strong></div><div><small>Por contar</small><strong>${d.items.filter(i=>i.fis===null).length}</strong></div><div><small>Reservas</small><strong>${d.reservas.length}</strong></div><div><small>Revisión</small><strong>${d.alertas.length}</strong></div>`;
- $('#v5-cajas').innerHTML=d.boxes.map(b=>{const i=d.items.find(i=>i.sku===b.sku);return `<button class="v5stock" data-act="v5-box" data-qr="${esc(b.qr)}"><span><b>${esc(b.nombre)}</b><small>${esc(b.id)} · ${esc(b.qr)}</small></span><b>${v5num(i&&i.boxFis)}</b></button>`;}).join('');
- $('#v5-res').innerHTML=d.reservas.length?d.reservas.map(r=>`<div class="v5line"><b>${esc(r.ref)}</b> · ${esc(r.sku)} <span>${v5num(r.qty)} u.</span></div>`).join(''):'<div class="nota">No hay reservas activas.</div>';
- $('#v5-movs').innerHTML=d.mov.length?d.mov.slice(0,30).map(m=>`<div class="v5line"><div><b>${esc(m.tipo)} · ${esc(m.sku)}</b><small>${esc(m.ref)} · ${esc(m.usuario)} · ${esc(m.motivo)}</small></div><span>${m.net>0?'+':''}${v5num(m.net)}</span></div>`).join(''):'<div class="nota">No hay movimientos.</div>';
- $('#v5-alertas').innerHTML=d.alertas.length?d.alertas.map(a=>`<div class="v5warn">${esc(a)}</div>`).join(''):'<div class="nota">Sin observaciones de sincronización registradas.</div>';
- v5StockRender();
+ const d=V.data;if(!d)return;
+ const k=$('#v5-kpis');
+ if(k){k.innerHTML=`<div><b>${d.items.filter(i=>i.fis!==null).length}</b><small>Artículos con stock</small></div><div><b>${d.items.filter(i=>['AGOTADO','REPONER','FALTANTE'].includes(i.estado)).length}</b><small>Para reponer</small></div><div><b>${d.alertas.length}</b><small>Avisos de pedidos</small></div>`;return;}
+ const el=$('#v51-content');if(!el)return;
+ if(V.block==='stock'){
+ el.innerHTML=`<div class="v5card"><input type="search" id="v5-q" placeholder="Buscar artículo o código" value="${esc(V.filter)}"><div class="v51seg"><button class="${!V.tipo?'active':''}" data-act="v51-type" data-type="">Todo</button><button class="${V.tipo==='MP'?'active':''}" data-act="v51-type" data-type="MP">Materia prima</button><button class="${V.tipo==='INS'?'active':''}" data-act="v51-type" data-type="INS">Insumos</button></div><div class="nota">Disponible = físico menos reservas. Pulsa un artículo para ver o ajustar.</div><div id="v5-stock"></div></div>`;v5StockRender();
+ }else if(V.block==='in'){
+ el.innerHTML=`<button class="btn neg v51primary" data-act="v51-move" data-mode="Entrada">+ Registrar entrada</button><div class="v5card"><h4>Recepciones recientes</h4>${v51Movs(d.mov.filter(m=>m.tipo==='Entrada'))}</div>`;
+ }else if(V.block==='out'){
+ const active=S.pedidos.filter(p=>d.control[p.codigo]!=='HISTORICO'&&d.control[p.codigo]!=='CANCELADO'&&!['entregado','cerrado'].includes(p.estado_hoja));
+ el.innerHTML=`<button class="btn neg v51primary" data-act="v51-move" data-mode="Salida">Registrar retiro / merma</button><div class="v5card"><h4>Insumos por pedido</h4><p class="nota">Materia prima: reserva automática desde la hoja. Insumos: confirma lo que realmente se usó.</p><select id="v5-pedido"><option value="">Selecciona pedido activo</option>${active.map(p=>`<option value="${esc(p.codigo)}">${esc(p.codigo)} · ${esc(ESTADO[efectivo(p)].t)}</option>`).join('')}</select><button class="btn neg" data-act="v5-plan-select">Confirmar insumos</button><button class="btn" data-act="v5-cancel">Liberar reserva por cancelación real</button></div><div class="v5card"><h4>Reservas de pedidos</h4>${d.reservas.length?d.reservas.map(r=>`<div class="v5line"><div><b>${esc(r.ref)}</b><small>${esc(d.items.find(i=>i.sku===r.sku)?.desc||r.sku)}</small></div><span>${v5num(r.qty)} u.</span></div>`).join(''):'<div class="nota">Sin reservas activas.</div>'}</div><div class="v5card"><h4>Retiros recientes</h4>${v51Movs(d.mov.filter(m=>m.net<0&&m.ref!=='RECUENTO'))}</div>`;
+ }else if(V.block==='qr'){
+ el.innerHTML=`<button class="btn neg v51primary" data-act="v5-scan">Abrir cámara / leer código QR</button><div class="v5card"><h4>Cajas registradas</h4>${d.boxes.map(b=>{const i=d.items.find(i=>i.sku===b.sku);return `<button class="v5stock" data-act="v5-box" data-qr="${esc(b.qr)}"><span><b>${esc(b.nombre)}</b><small>${esc(b.id)}</small></span><span><b>${v5num(i?.boxFis)}</b><small>físico en caja</small></span></button>`;}).join('')}</div>`;
+ }else if(V.block==='count'){
+ el.innerHTML=`<button class="btn neg v51primary" data-act="v51-move" data-mode="Recuento">Registrar recuento físico</button><div class="v5card"><h4>Sin recuento inicial</h4>${v51PickCount()}</div><div class="v5card"><h4>Últimas verificaciones</h4>${(d.recuentos||[]).map(r=>`<div class="v5line"><div><b>${esc(r.sku)}</b><small>${esc(r.loc)} · ${v5num(r.antes)} antes · ${v5num(r.contado)} contadas</small><small>${esc(r.motivo||'')}</small></div><span>${r.diferencia>0?'+':''}${v5num(r.diferencia)}</span></div>`).join('')||'<div class="nota">Sin recuentos registrados.</div>'}</div>`;
+ }else if(V.block==='supply'){
+ el.innerHTML=`<div class="v5card"><h4>Reposición</h4>${d.items.filter(i=>['AGOTADO','REPONER','FALTANTE'].includes(i.estado)).map(i=>`<button class="v5stock" data-act="v5-item" data-sku="${esc(i.sku)}"><span><b>${esc(i.desc)}</b><small>${esc(i.sku)} · mínimo ${v5num(i.min)}</small><small class="v51alert">${esc(i.estado)}</small></span><span><b>${v5num(i.disp)}</b><small>disponible</small></span></button>`).join('')||'<div class="nota">Sin alertas de reposición.</div>'}</div><div class="v5card"><h4>Avisos de pedidos</h4>${d.alertas.map(a=>`<div class="v5warn">${esc(a)}</div>`).join('')||'<div class="nota">Sin avisos.</div>'}<button class="btn" data-act="v5-reconcile">Revisar pedidos ahora</button></div><div class="v5card"><h4>Ajustar mínimos y margen</h4><select id="v51-config-choice">${v5Select(d.items,'')}</select><button class="btn" data-act="v51-config-select">Configurar artículo</button></div>`;
+ }
+}
+function v51Item(sku,loc){
+ const i=V.data?.items.find(x=>x.sku===sku);if(!i)return;
+ const here=loc||i.loc;
+ v5Modal(`<h3>${esc(i.desc)}</h3><p class="nota">${esc(i.sku)} · ${esc(here)}</p><div class="v51stats"><div><small>Físico total</small><b>${v5num(i.fis)}</b></div><div><small>Disponible total</small><b>${v5num(i.disp)}</b></div><div><small>Reservado</small><b>${v5num(i.reservado)}</b></div></div>${loc?`<p>Físico de esta caja: <b>${v5num(i.boxFis)}</b></p>`:''}<div class="nota">Mínimo ${v5num(i.min)} · margen ${Math.round(i.margin*100)}% · prudente ${v5num(i.prud)}</div><div class="v5actions"><button class="btn neg" data-act="v51-move" data-sku="${esc(sku)}" data-loc="${esc(here)}" data-mode="Entrada">Entrada</button><button class="btn" data-act="v51-move" data-sku="${esc(sku)}" data-loc="${esc(here)}" data-mode="Salida">Salida</button><button class="btn" data-act="v51-move" data-sku="${esc(sku)}" data-loc="${esc(here)}" data-mode="Recuento">Recuento / corregir</button><button class="btn" data-act="v51-move" data-sku="${esc(sku)}" data-loc="${esc(here)}" data-mode="Traslado">Trasladar</button><button class="btn" data-act="v51-config" data-sku="${esc(sku)}">Mínimo y margen</button></div><button class="btn" data-act="cerrar-modal">Cerrar</button>`);
+}
+function v51ConfigOpen(sku){
+ const i=V.data?.items.find(x=>x.sku===sku);if(!i){aviso('Selecciona un artículo.','err');return;}
+ v5Modal(`<h3>Ajustes · ${esc(i.desc)}</h3><label>Mínimo de reposición<input id="v51-min" type="number" min="0" step="1" value="${i.min??''}"></label><label>Margen de seguridad (%)<input id="v51-margin" type="number" min="0" max="100" value="${Math.round(i.margin*10000)/100}"></label><label>Tolerancia de recuento (%)<input id="v51-tol" type="number" min="0" max="100" value="${Math.round(i.tol*10000)/100}"></label><p class="nota">El margen no descuenta físicamente. Para modificar unidades usa Recuento.</p><div class="err" id="v51-config-err"></div><button class="btn neg" data-act="v51-config-save" data-sku="${esc(sku)}">Guardar ajustes</button><button class="btn" data-act="cerrar-modal">Cerrar</button>`);
+}
+async function v51ConfigSave(sku){
+ if(V.busy)return;V.busy=true;
+ try{const r=await v5Call('v5_config_item',{sku,min:$('#v51-min').value,margin:$('#v51-margin').value,tol:$('#v51-tol').value});$('#modal').hidden=true;aviso(r.mensaje);}
+ catch(e){$('#v51-config-err').textContent=msgError(e);return;}finally{V.busy=false;}await v5Load();
 }
 async function v5Load(){
  if(V.busy)return;V.busy=true; const el=$('#v5-msg');if(el)el.textContent='Consultando inventario…';
- try{V.data=await v5Call('v5_estado');if($('#v5-msg'))$('#v5-msg').textContent='Actualizado. Datos excluidos de producción.';v5Render();}
+ try{V.data=await v5Call('v5_estado');if($('#v5-msg'))$('#v5-msg').textContent='Actualizado · Datos de prueba';v5Render();}
  catch(e){if($('#v5-msg'))$('#v5-msg').textContent=msgError(e);aviso(msgError(e),'err');}
  finally{V.busy=false;}
 }
 function v5Modal(html){const m=$('#modal');m.hidden=false;m.innerHTML='<div class="box v5modal">'+html+'</div>';return m;}
 function v5Select(items,sel){return '<option value="">Selecciona código</option>'+items.map(i=>`<option value="${esc(i.sku)}" ${i.sku===sel?'selected':''}>${esc(i.sku+' · '+i.desc)}</option>`).join('');}
-async function v5Movimiento(sku,loc){
+async function v5Movimiento(sku,loc,mode="Entrada"){
  if(!V.data){await v5Load();if(!V.data)return;}
  const i=V.data.items.find(i=>i.sku===sku);
  V.moving={sku:sku||'',loc:loc||i?.loc||'ALM-01'};
- v5Modal(`<h3>Registrar movimiento</h3><p class="nota">Solo inventario de prueba. Para consumo de pedidos usa sus etapas y el plan de insumos.</p>
+ const options=mode==='Salida'?['Salida','Merma']:mode==='Traslado'?['Traslado']:[mode];
+ const title=mode==='Entrada'?'Recepción de materiales':mode==='Salida'?'Retiro o merma':mode==='Recuento'?'Recuento físico':'Trasladar material';
+ v5Modal(`<h3>${title}</h3><p class="nota">${mode==='Salida'?'Para un pedido usa su plan de insumos; aquí registra retiros manuales.':mode==='Recuento'?'Escribe la cantidad física encontrada en la ubicación.':'Selecciona el artículo y las unidades.'}</p>
  <label>Artículo<select id="v5-m-sku">${v5Select(V.data.items,sku)}</select></label><div id="v5-m-info" class="nota"></div>
- <label>Tipo<select id="v5-m-tipo"><option>Entrada</option><option>Salida</option><option>Merma</option><option>Recuento</option><option>Ajuste +</option><option>Ajuste -</option><option>Traslado</option></select></label>
+ <label ${options.length===1?'hidden':''}>Tipo<select id="v5-m-tipo">${options.map(t=>`<option>${t}</option>`).join('')}</select></label>
  <label>Ubicación<select id="v5-m-loc"><option>ALM-01</option>${V.data.boxes.map(b=>`<option>${esc(b.id)}</option>`).join('')}</select></label>
- <label id="v5-m-dest-label" hidden>Destino traslado<select id="v5-m-dest"><option>ALM-01</option>${V.data.boxes.map(b=>`<option>${esc(b.id)}</option>`).join('')}</select></label>
- <label>Presentación<select id="v5-m-present"><option value="Base">Unidades base</option><option value="Compra">Paquete / presentación de compra</option></select></label>
- <label>Cantidad / recuento físico<input type="number" min="0" step="1" inputmode="numeric" id="v5-m-qty" placeholder="0"></label>
+ <label id="v5-m-dest-label" ${mode==='Traslado'?'':'hidden'}>Destino traslado<select id="v5-m-dest"><option>ALM-01</option>${V.data.boxes.map(b=>`<option>${esc(b.id)}</option>`).join('')}</select></label>
+ <label ${mode==='Recuento'?'hidden':''}>Presentación<select id="v5-m-present"><option value="Base">Unidades base</option><option value="Compra">Paquete / presentación de compra</option></select></label>
+ <label>${mode==='Recuento'?'Cantidad contada':'Cantidad'}<input type="number" min="0" step="1" inputmode="numeric" id="v5-m-qty" placeholder="0"></label>
  <label>Motivo / referencia<input id="v5-m-motivo" placeholder="Ej. caja recibida, defectos…"></label><div id="v5-m-err" class="err"></div>
  <button class="btn neg" data-act="v5-save-m">Guardar movimiento</button><button class="btn" data-act="cerrar-modal">Cancelar</button>`);
  $('#v5-m-loc').value=V.moving.loc;v5MInfo();
 }
 function v5MInfo(){
  const i=V.data?.items.find(i=>i.sku===$('#v5-m-sku')?.value);if(!i)return;
- $('#v5-m-info').textContent='Físico '+v5num(i.fis)+' · disponible '+v5num(i.disp)+' · 1 paquete = '+i.factor+' '+i.unit+'.'+(i.fis===null?' Primero haz Recuento.':'');
+ const choices=['ALM-01',...V.data.boxes.filter(b=>b.sku===i.sku).map(b=>b.id)];
+ for(const id of ['v5-m-loc','v5-m-dest']){const select=$('#'+id),val=select.value;select.innerHTML=choices.map(x=>`<option>${esc(x)}</option>`).join('');select.value=choices.includes(val)?val:i.loc;}
+ if($('#v5-m-tipo').value==='Traslado'&&$('#v5-m-dest').value===$('#v5-m-loc').value)$('#v5-m-dest').value=choices.find(x=>x!==$('#v5-m-loc').value)||choices[0];
+ $('#v5-m-info').textContent='Físico '+v5num(i.fis)+' · disponible '+v5num(i.disp)+' · 1 paquete = '+i.factor+' '+i.unit+'.'+(i.fis===null?' Sin recuento inicial: cuenta las unidades antes de registrar la primera entrada.':'');
 }
 async function v5GuardarMovimiento(){
  if(V.busy||sinConexion())return;
@@ -882,15 +926,13 @@ async function v5PlanOpen(ref,mode='',sugerir=false){
 function v5PlanRender(){
  const p=V.plan,ins=V.data.items.filter(i=>i.tipo==='INS'),disabled=p.bloqueado||p.estado!=='ACTIVO';
  v5Modal(`<h3>Insumos · ${esc(p.ref)}</h3><p class="nota">${p.estado==='HISTORICO'?'Histórico: no modifica inventario.':p.bloqueado?'Ya contabilizado: usa un ajuste documentado.':p.guardado?'Plan guardado. Revisa si hubo cambios.':'Confirma las cantidades realmente utilizadas.'}</p>
- <label>Presentación de esferas (si corresponde)<select id="v5-mode"><option value="">Sin definir</option><option value="caja">Caja de hasta 12</option><option value="individual">Individual</option></select></label>
- <button class="btn" data-act="v5-suggest" ${disabled?'disabled':''}>Recalcular sugerencias</button>
  ${p.warnings.map(w=>`<div class="v5warn">${esc(w)}</div>`).join('')}
- <div class="nota">Kraft, llaveros y componentes: agrega solo lo utilizado. Sustituye tarjeta normal por tarjeta personalizada si corresponde. Los BOR-* son provisionales de prueba.</div>
+ <div class="nota">Agrega únicamente las bolsas, tarjetas, kraft, llaveros u otros insumos utilizados. No hay cantidades preasignadas; si no utilizaste ninguno, confirma la lista vacía.</div>
  <div id="v5-plan-lines">${p.items.map((x,i)=>`<div class="v5planrow"><select class="v5-plan-sku" ${disabled?'disabled':''}>${v5Select(ins,x.sku)}</select><input class="v5-plan-qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(x.qty??'')}" ${disabled?'disabled':''}><button data-act="v5-plan-remove" data-i="${i}" ${disabled?'disabled':''}>✕</button></div>`).join('')}</div>
  <button class="btn" data-act="v5-plan-add" ${disabled?'disabled':''}>+ Agregar insumo</button>
  <label class="v5check"><input type="checkbox" id="v5-plan-confirm" ${disabled?'disabled':''}> Confirmo uso real, incluyendo opcionales y sustituciones (o ninguno si no corresponde).</label>
  <div id="v5-plan-err" class="err"></div><button class="btn neg" data-act="v5-plan-save" ${disabled?'disabled':''}>Guardar plan</button><button class="btn" data-act="cerrar-modal">Cerrar</button>`);
- $('#v5-mode').value=p.mode||'';
+
 }
 function v5ReadPlan(){return Array.from(document.querySelectorAll('.v5planrow')).map(r=>({sku:r.querySelector('.v5-plan-sku').value,qty:r.querySelector('.v5-plan-qty').value}));}
 async function v5PlanSave(){
@@ -911,7 +953,7 @@ function v5StopScan(){
 }
 async function v5ResolveQR(t){
  const qr=String(t||'').trim().toUpperCase();v5StopScan();if(!V.data){await v5Load();if(!V.data)return;}const b=V.data.boxes.find(b=>b.qr===qr||b.id===qr);
- if(!b){aviso('QR desconocido; utiliza una etiqueta de prueba MRG5P.','err');return;}await v5Movimiento(b.sku,b.id);
+ if(!b){aviso('QR desconocido; utiliza una etiqueta de prueba MRG5P.','err');return;}v51Item(b.sku,b.id);
 }
 function v5ScanModal(){
  v5Modal(`<h3>Escanear caja</h3><div class="nota">Permite cámara. Si no funciona, escribe el ID impreso en la etiqueta.</div><div id="v5-reader"></div><video id="v5-video" playsinline muted hidden style="width:100%;border-radius:10px"></video><input id="v5-qr" placeholder="MRG5P:CAJA-NEC-NEG-01"><button class="btn neg" data-act="v5-camera">Activar cámara</button><button class="btn" data-act="v5-qr-manual">Abrir código escrito</button><button class="btn" data-act="cerrar-modal">Cerrar</button><div id="v5-scan-err" class="err"></div>`);
@@ -949,23 +991,29 @@ document.addEventListener('click',async e=>{
     case 'cerrar-modal': v5StopScan(); $('#modal').hidden=true; return;
     case 'cambiar-nombre': if(await guardarNombre($('#mi-nombre').value)){ aviso('Nombre guardado ✓'); $('#modal').hidden=true; renderTodo(); } return;
     case 'exportar': return exportar();
-    case 'cerrar-sesion': v5StopScan(); V.data=null; V.plan=null; V.request=null; $('#modal').hidden=true; if(canal) sb.removeChannel(canal); canal=null; await sb.auth.signOut({scope:'local'}); S.user=null; S.perfil=null; S.pedidos=[]; try{localStorage.removeItem('mrgifts_v5p_snap');}catch(x){} pantallaLogin(); return;
+    case 'cerrar-sesion': v5StopScan(); V.data=null; V.block=''; V.plan=null; V.request=null; $('#modal').hidden=true; if(canal) sb.removeChannel(canal); canal=null; await sb.auth.signOut({scope:'local'}); S.user=null; S.perfil=null; S.pedidos=[]; try{localStorage.removeItem('mrgifts_v5p_snap');}catch(x){} pantallaLogin(); return;
     case 'tab': S.tab=el.dataset.tab; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));
-      $('#v-pedidos').hidden=S.tab!=='pedidos'; $('#v-calendario').hidden=S.tab!=='calendario'; $('#v-inventario').hidden=S.tab!=='inventario'; if(S.tab==='calendario') renderCalendario(); if(S.tab==='inventario'){v5Shell(); v5Load();} return;
+      $('#v-pedidos').hidden=S.tab!=='pedidos'; $('#v-calendario').hidden=S.tab!=='calendario'; $('#v-inventario').hidden=S.tab!=='inventario'; if(S.tab==='calendario') renderCalendario(); if(S.tab==='inventario'){V.block='';v5Shell(); v5Load();} return;
     case 'v5-load': return v5Load();
     case 'v5-reconcile': return v5Recon();
     case 'v5-mov': return v5Movimiento();
-    case 'v5-item': return v5Movimiento(el.dataset.sku);
+    case 'v5-item': return v51Item(el.dataset.sku);
+    case 'v51-block': V.block=el.dataset.block;V.filter='';V.tipo='';V.only=false;v5Shell();if(!V.data)v5Load();return;
+    case 'v51-type': V.tipo=el.dataset.type;v5Render();return;
+    case 'v51-move': return v5Movimiento(el.dataset.sku,el.dataset.loc,el.dataset.mode);
+    case 'v51-config': return v51ConfigOpen(el.dataset.sku);
+    case 'v51-config-select': return v51ConfigOpen($('#v51-config-choice').value);
+    case 'v51-config-save': return v51ConfigSave(el.dataset.sku);
     case 'v5-box': return v5ResolveQR(el.dataset.qr);
     case 'v5-scan': return v5ScanModal();
     case 'v5-camera': return v5Camera();
     case 'v5-qr-manual': return v5ResolveQR($('#v5-qr').value);
-    case 'v5-save-m': return confirmar(el,()=>v5GuardarMovimiento());
+    case 'v5-save-m': return v5GuardarMovimiento();
     case 'v5-plan-open': return v5PlanOpen(el.dataset.ref);
     case 'v5-plan-select': return v5PlanOpen($('#v5-pedido').value);
-    case 'v5-suggest': return v5PlanOpen(V.plan.ref,$('#v5-mode').value,true);
-    case 'v5-plan-add': V.plan.mode=$('#v5-mode').value;V.plan.items=v5ReadPlan();V.plan.items.push({sku:'',qty:''});return v5PlanRender();
-    case 'v5-plan-remove': V.plan.mode=$('#v5-mode').value;V.plan.items=v5ReadPlan();V.plan.items.splice(Number(el.dataset.i),1);return v5PlanRender();
+    
+    case 'v5-plan-add': V.plan.items=v5ReadPlan();V.plan.items.push({sku:'',qty:''});return v5PlanRender();
+    case 'v5-plan-remove': V.plan.items=v5ReadPlan();V.plan.items.splice(Number(el.dataset.i),1);return v5PlanRender();
     case 'v5-plan-save': return v5PlanSave();
     case 'v5-mail': return confirmar(el,()=>v5Mail());
     case 'v5-sheet': if(V.data?.url)window.open(V.data.url,'_blank','noopener');else aviso('Actualiza el inventario.','err');return;
