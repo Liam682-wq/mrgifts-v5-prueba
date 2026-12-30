@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Mr Gifts Administración · PRUEBA 5.0</title>
+<style>
+:root{--esp:#ffffff;--pend:#cdbff0;--prc:#fde68a;--arm:#d9f99d;--emp:#86efac;--ent:#7dd3fc;--cer:#fca5a5;--bg:#f4f5f7;--rojo:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#000;font-size:16px;line-height:1.35;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:#000}
+button{cursor:pointer}
+/* Cabecera */
+#cab{position:sticky;top:0;z-index:20;background:#000;color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#cab .tit{flex:1;min-width:0}
+#cab .tit b{font-size:18px;display:block}
+#cab small{display:block;color:#d1d5db;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cab button{background:#222;color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px}
+#off{background:#fef3c7;border-bottom:2px solid #000;padding:8px 12px;font-size:14px;font-weight:600}
+.tabs{display:flex;background:#fff;border-bottom:2px solid #000;position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:15}
+.tabs button{flex:1;padding:12px;border:0;background:#fff;font-weight:700;border-bottom:4px solid transparent}
+.tabs button.on{border-bottom-color:#000;background:#f3f4f6}
+main{padding:10px 12px 90px;max-width:760px;margin:0 auto}
+/* Modo horizontal / pantallas anchas: tarjetas en dos columnas */
+@media (min-width:700px){
+  main{max-width:1100px}
+  #lista{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+  #lista h3.sec{grid-column:1/-1}
+}
+/* Pantallas bajas (celular girado, pantalla dividida): cabecera más delgada para ganar espacio */
+@media (max-height:520px){
+  #cab{padding:calc(4px + env(safe-area-inset-top)) 12px 4px}
+  #cab button{width:36px;height:36px;font-size:18px}
+  #cab .tit b{font-size:16px}
+  .tabs{top:calc(46px + env(safe-area-inset-top))}
+  .tabs button{padding:7px}
+}
+/* Filtros */
+.filtros{display:flex;gap:8px;margin-bottom:8px}
+.filtros input{flex:1;min-width:0;padding:11px 12px;border:2px solid #000;border-radius:12px;background:#fff}
+.filtros select{padding:11px 6px;border:2px solid #000;border-radius:12px;background:#fff;max-width:130px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.chip{flex:none;border:2px solid #000;border-radius:999px;padding:7px 12px;background:#fff;font-weight:700;font-size:14px}
+.chip.on{box-shadow:0 0 0 2px #000 inset}
+.chip i{font-style:normal;background:#000;color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
+/* Tarjetas */
+.card{border:2px solid #000;border-radius:14px;padding:12px;margin-bottom:10px;background:var(--esp)}
+.card.espera{background:var(--esp)}.card.pendiente{background:var(--pend)}.card.armando{background:var(--prc)}.card.armado{background:var(--arm)}.card.empaquetado{background:var(--emp)}.card.entregado{background:var(--ent)}.card.cerrado{background:var(--cer)}
+.sync{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.sync span{flex:1;color:#374151}
+.sync button{flex:none;border:2px solid #000;border-radius:10px;background:#fff;font-weight:800;padding:8px 10px}
+.sync button[disabled]{opacity:.5}
+.mk{font-size:13px}
+.tk{flex:none;margin-left:auto;min-height:36px;padding:2px 12px;border:2px solid #000;border-radius:999px;background:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.tk.amarillo{background:var(--prc)}.tk.verde{background:var(--emp)}
+span.tk{display:inline-flex;align-items:center}
+.kv.sep{display:block}
+.kv.sep .f{display:grid;grid-template-columns:110px 1fr;gap:3px 8px;align-items:center;padding:8px 0;border-top:1.5px solid #000}
+.kv.sep .f:first-child{border-top:0;padding-top:2px}.kv.sep .f:last-child{padding-bottom:2px}
+.kv.sep dd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.kv.sep .v{flex:1 1 110px;white-space:pre-line;overflow-wrap:anywhere}
+.sinll{font-weight:800}.sinll small{font-weight:600;color:#374151}
+.grupo{margin-top:10px;border:2px solid #000;border-radius:10px;padding:8px 10px;background:#fff}
+.grupo .t{font-weight:800;font-size:13px;color:#374151}
+.grupo pre{margin:6px 0 8px;font:700 17px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.grupo .bt{display:flex;gap:8px;flex-wrap:wrap}.grupo .bt .btn{flex:1 1 140px;width:auto;margin-top:0}
+.vgrupo img{width:100%;max-height:42vh;object-fit:contain;border:2px solid #000;border-radius:10px;background:#f3f4f6}
+.sync .aviso-hoja{flex:none;background:var(--prc)}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sem button{border:2px solid #000;border-radius:12px;background:#fff;padding:8px 4px;font-weight:800;font-size:15px;min-height:62px}
+.sem button .n{display:block;font-size:22px;line-height:1.2}
+.sem button.hoy{box-shadow:0 0 0 3px #000 inset}
+.sem button.sel{background:#000;color:#fff}
+@media (min-width:700px){.sem{grid-template-columns:repeat(6,1fr)}}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cod{font-size:19px;font-weight:800}
+.badge{border:2px solid #000;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;background:#fff;white-space:nowrap}
+.lugar{display:inline-block;margin-top:4px;font-weight:700}
+.meta{margin-top:4px;font-size:14px}
+.resumen{margin-top:6px;font-size:14px;background:rgba(255,255,255,.6);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
+.prog{margin-top:6px;font-size:13px}
+.accion{width:100%;margin-top:10px;padding:12px;border:2px solid #000;border-radius:12px;background:#000;color:#fff;font-weight:800}
+.accion.conf{background:var(--rojo);border-color:var(--rojo)}
+.hecho{margin-top:8px;font-weight:800;text-align:center}
+.vacio{text-align:center;color:#374151;padding:30px 10px}
+/* Calendario */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-nav button{border:2px solid #000;background:#fff;border-radius:10px;width:44px;height:40px;font-size:18px}
+.cal-nav b{font-size:18px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.cal .dn{text-align:center;font-weight:800;font-size:13px;padding:4px 0}
+.cal button{aspect-ratio:1;border:2px solid #000;border-radius:10px;background:#fff;padding:2px;position:relative;font-weight:700}
+.cal button.vacia{border:0;background:transparent;pointer-events:none}
+.cal button.hoy{box-shadow:0 0 0 3px #000 inset}
+.cal button.sel{background:#000;color:#fff}
+.cal button.todo{background:var(--ent)}
+.cal button.sel.todo{background:#000}
+.cal .n{position:absolute;right:3px;bottom:3px;background:#000;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;min-width:18px}
+.cal button.sel .n{background:#fff;color:#000}
+h3.sec{margin:14px 2px 8px;font-size:16px}
+/* Detalle */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.sheet .bar{position:sticky;top:0;background:#000;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;z-index:2}
+.sheet .bar button{background:#222;color:#fff;border:0;border-radius:10px;width:42px;height:42px;font-size:20px}
+.sheet .bar b{flex:1;font-size:19px}
+.sheet .in{padding:12px;max-width:760px;margin:0 auto}
+.panel{background:#fff;border:2px solid #000;border-radius:14px;padding:12px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel.arm h4{background:var(--prc)}.panel.emp h4{background:var(--emp)}.panel.ent h4{background:var(--ent)}
+.panel h4{margin:-12px -12px 10px;padding:10px 12px;border-bottom:2px solid #000;border-radius:12px 12px 0 0}
+.panel.bloq{opacity:.55}
+.prod{border:2px solid #000;border-radius:10px;padding:8px;margin-bottom:8px}
+.prod .num{font-weight:800;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:3px 8px;font-size:15px}
+.kv dt{font-weight:700;color:#374151}.kv dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.ok{font-weight:800}
+.btn,a.btn{color:#000}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:13px;border:2px solid #000;border-radius:12px;background:#fff;font-weight:800;margin-top:8px}
+.btn.neg{background:#000;color:#fff}.btn.conf{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn[disabled]{opacity:.45}
+.nota{font-size:13px;color:#374151;margin-top:6px}
+.saldo{font-size:22px;font-weight:800}
+.fotos{display:grid;gap:10px}
+.foto{border:2px solid #000;border-radius:10px;padding:8px}
+.foto .t{font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between}
+.foto .vista{height:150px;border:2px dashed #9ca3af;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#6b7280;overflow:hidden;background:#f9fafb}
+.foto .vista img{width:100%;height:100%;object-fit:cover}
+.foto .bt{display:flex;gap:8px;margin-top:8px}
+.foto .bt button{flex:1;padding:10px;border:2px solid #000;border-radius:10px;background:#fff;font-weight:700}
+.foto .bt .q{flex:none;width:46px}
+#visor{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:90;display:flex;align-items:center;justify-content:center}
+#visor img{max-width:100%;max-height:100%}
+#visor button{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:46px;height:46px;border-radius:12px;border:0;background:#fff;font-size:22px}
+/* Modal y avisos */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .box{background:#fff;border:2px solid #000;border-radius:16px 16px 0 0;width:100%;max-width:560px;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 8px}
+.modal input{width:100%;padding:11px;border:2px solid #000;border-radius:10px;margin:6px 0}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#toast div{background:#000;color:#fff;padding:12px 14px;border-radius:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#toast div.err{background:var(--rojo)}
+/* Login */
+.login{max-width:380px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 20px 20px;text-align:center}
+.login .logo{width:96px;height:96px;border-radius:50%}
+.login h1{margin:10px 0 0}.login .sub{margin:2px 0 20px;color:#374151}
+.login label{display:block;text-align:left;font-weight:700;margin-bottom:12px}
+.login input{width:100%;padding:13px;border:2px solid #000;border-radius:12px;margin-top:4px;background:#fff}
+.err{color:var(--rojo);font-weight:700;margin-top:12px;min-height:20px}
+.cargando{text-align:center;padding:60px 20px;font-weight:700}
+
+.v5hero{background:#292034;color:white;padding:16px;border-radius:14px;margin-bottom:12px}.v5hero h2{margin:5px 0}.v5hero p{margin:2px 0 12px;color:#e6d9ee}.v5hero small{font-size:12px}
+.v5grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v5grid>div{background:#42354e;border:1px solid #605268;padding:9px;border-radius:9px}.v5grid strong{display:block;font-size:23px}
+.v5actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v5actions .btn{flex:1;min-width:125px;margin:4px 0}.v5card{background:#fff;border:1px solid #ddd;border-radius:13px;padding:12px;margin:10px 0}.v5card h4{margin:0 0 10px;font-size:17px}.v5card input:not([type=checkbox]),.v5card select,.v5modal input:not([type=checkbox]),.v5modal select{box-sizing:border-box;width:100%;padding:10px;border:1px solid #aaa;border-radius:8px;margin:4px 0 8px;background:#fff;font-size:16px;min-width:0}.v5modal label{display:block;margin-top:7px;font-weight:600}.v5check{display:flex!important;align-items:flex-start;gap:8px;margin:8px 0;font-size:14px;font-weight:400!important}.v5check input{margin-top:3px;min-width:20px;width:20px;height:20px}
+.v5stock{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 4px;border:0;border-bottom:1px solid #eee;background:#fff;text-align:left;font-size:14px}.v5stock>span:first-child{min-width:0;overflow-wrap:anywhere}.v5stock small,.v5line small{display:block;color:#646464;font-size:12px;margin-top:3px}.v5numbers{text-align:right;flex:0 0 112px}.v5numbers>b{font-size:20px}.v5line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}.v5line span{white-space:nowrap;font-weight:bold}.v5warn{background:#fff2d3;border:1px solid #e6ca88;border-radius:8px;padding:7px;font-size:13px;margin:5px 0}.v5planrow{display:grid;grid-template-columns:minmax(0,1fr) 68px 36px;gap:6px;align-items:center}.v5planrow button{border:1px solid #ddd;border-radius:8px;padding:9px;background:#fff}.v5modal{max-height:88vh;overflow:auto}.v5modal .nota{font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"><div class="cargando">Cargando…</div></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.101.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIGURACIÓN (datos públicos) ================= */
+const SUPABASE_URL = 'https://lpbrddphsuvxnssgszkb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZTb7eylsX1Qc81AVZoJ5bQ_hYe5zaNT';
+const VERSION = '5.0 · PRUEBA';
+
+// Estados que ve el equipo (mezcla de lo que dice la hoja por colores y lo que se aprobó en la app)
+const ESTADO = {
+  espera:     {t:'En espera',   v:'esp'},
+  pendiente:  {t:'Pendiente',   v:'pend'},
+  armando:    {t:'En proceso',  v:'prc'},
+  armado:     {t:'Armado',      v:'arm'},
+  empaquetado:{t:'Empaquetado', v:'emp'},
+  entregado:  {t:'Entregado',   v:'ent'},
+  cerrado:    {t:'Cerrado',     v:'cer'}
+};
+const ORDEN_ESTADOS = ['espera','pendiente','armando','armado','empaquetado','entregado','cerrado'];
+const RANK = {espera:0,pendiente:1,armando:2,armado:3,empaquetado:4,entregado:5,cerrado:6};
+const ESTADOS_APP = ['pendiente','armado','empaquetado','entregado'];   // los que se guardan desde la app
+const SYNC_URL = 'https://script.google.com/macros/s/AKfycbzstzOUlKrxWN0l9VEMFVk2VAU_x0LEd13uLe2ERSNsIM3ztJKiSpJSW9JC5eJz2KQuHA/exec';   // dirección de la aplicación web del script de Google (se completa al publicarla)
+// Estado final: manda el más avanzado entre lo aprobado en la app y lo que dicen los colores de la hoja.
+function efectivo(p){
+  const ra={pendiente:0,armado:3,empaquetado:4,entregado:5}[p.estado]||0;
+  const h=p.estado_hoja&&RANK[p.estado_hoja]!=null?p.estado_hoja:'pendiente';
+  return ra>RANK[h]?p.estado:h;
+}
+const DESTINO = {
+  'Tienda/Delivery':{t:'Tienda / Delivery', fotos:[]},
+  'Paqueteria':     {t:'Paquetería',        fotos:['paquete','factura']},
+  'Departamental':  {t:'Departamental',     fotos:['paquete','caja','factura']}
+};
+const FOTO_NOMBRE = {paquete:'Paquete', caja:'Caja de envío', factura:'Factura de envío'};
+const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+/* ================= ESTADO DE LA APP ================= */
+const S = {user:null, perfil:null, perfiles:{}, pedidos:[], anio:0, mes:0, sincro:null,
+  q:'', destino:'', estado:'', tab:'pedidos', calY:0, calM:0, diaSel:null,
+  detalleId:null, offline:false, busy:false, urls:{}, pushed:false, alertasHoja:[], qc:'', destc:'', vacios:{}};
+let sb = null, canal = null, tRec = null, tFiltro = null;
+
+/* ================= AYUDAS ================= */
+const $ = (s,r) => (r||document).querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const p2 = n => (n<10?'0':'')+n;
+function lev(a,b){
+  if(a===b) return 0;
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=new Array(n+1),cur=new Array(n+1);
+  for(let j=0;j<=n;j++) prev[j]=j;
+  for(let i=1;i<=m;i++){cur[0]=i;
+    for(let j=1;j<=n;j++){const c=a.charCodeAt(i-1)===b.charCodeAt(j-1)?0:1;
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c);}
+    [prev,cur]=[cur,prev];}
+  return prev[n];
+}
+function fechaObj(f){ if(!f) return null; const [y,m,d]=String(f).split('-').map(Number); return new Date(y,m-1,d); }
+function fmtCorta(f){ const d=fechaObj(f); return d?DIAS[d.getDay()]+' '+p2(d.getDate())+'/'+p2(d.getMonth()+1):'sin fecha'; }
+function fmtHora(iso){ if(!iso) return ''; const d=new Date(iso); return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function hoyStr(){ const d=new Date(); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function bs(n){ return n==null?'—':'Bs '+(Math.round(Number(n)*100)/100).toString().replace('.',','); }
+function aviso(msg,tipo){
+  const d=document.createElement('div'); if(tipo==='err') d.className='err'; d.textContent=msg;
+  const t=$('#toast'); t.innerHTML=''; t.appendChild(d); setTimeout(()=>d.remove(), tipo==='err'?6000:2500);
+}
+function msgError(e){
+  const m=(e&&e.message)||String(e);
+  if(/Failed to fetch|NetworkError|Load failed|fetch/i.test(m)) return 'Sin conexión. Revisa tu internet e intenta de nuevo.';
+  if(/row-level security|permission denied/i.test(m)) return 'No tienes permiso para hacer eso.';
+  return m;
+}
+function esAuthError(e){ return e && (e.status===401 || /jwt|not authenticated|invalid.*token/i.test(e.message||'')); }
+
+/* ================= DATOS ================= */
+const etapaDe = (p,e) => p.etapas.find(x=>x.etapa===e);
+const fotoDe  = (p,t) => p.fotos.find(x=>x.tipo===t);
+const requeridas = p => (DESTINO[p.destino]||DESTINO['Departamental']).fotos;
+const faltantes = p => requeridas(p).filter(t=>!fotoDe(p,t));
+const quien = id => S.perfiles[id] || 'alguien';
+
+function indice(p){
+  const partes=[p.codigo,p.lugar_entrega,(DESTINO[p.destino]||{}).t,p.dia_entrega,p.fecha_entrega,fmtCorta(p.fecha_entrega),ESTADO[efectivo(p)].t];
+  (p.productos_pedido||[]).forEach(x=>partes.push(x.nombre_o_diseno,x.modelo,x.codigo_producto,x.llavero,x.color,x.diseno_o_color));
+  const texto=norm(partes.filter(Boolean).join(' '));
+  return {texto, palabras:texto.split(/[^a-z0-9]+/).filter(Boolean)};
+}
+function prep(p){
+  p.productos_pedido=(p.productos_pedido||[]).slice().sort((a,b)=>(a.orden||0)-(b.orden||0)||(a.fila_hoja||0)-(b.fila_hoja||0));
+  p.etapas=p.etapas||[]; p.fotos=p.fotos||[]; p._idx=indice(p); return p;
+}
+function guardarSnap(){ try{ localStorage.setItem('mrgifts_v5p_snap',JSON.stringify({t:Date.now(),anio:S.anio,mes:S.mes,sincro:S.sincro,perfiles:S.perfiles,pedidos:S.pedidos.map(p=>{const c=Object.assign({},p);delete c._idx;delete c.telefono;return c;})})); }catch(e){} }
+function leerSnap(){ try{ return JSON.parse(localStorage.getItem('mrgifts_v5p_snap')||'null'); }catch(e){ return null; } }
+
+async function cargar(reintento){
+  try{
+    const r0=await sb.from('v5p_pedidos').select('anio,mes').eq('removido',false)
+      .order('anio',{ascending:false}).order('mes',{ascending:false}).limit(1);
+    if(r0.error) throw r0.error;
+    if(!r0.data.length){ S.pedidos=[]; S.anio=0; S.mes=0; S.offline=false; return; }
+    const anio=r0.data[0].anio, mes=r0.data[0].mes;
+    const [r,rp]=await Promise.all([
+      sb.from('v5p_pedidos').select('*, productos_pedido:v5p_productos_pedido(*), etapas:v5p_etapas(*), fotos:v5p_fotos(*)')
+        .eq('anio',anio).eq('mes',mes).eq('removido',false)
+        .order('fecha_entrega',{ascending:true}).order('numero',{ascending:true}),
+      sb.from('v5p_perfiles').select('id,nombre')]);
+    if(r.error) throw r.error;
+    const nuevos=r.data.map(prep);
+    // Mientras el script actualiza los productos de la hoja, un instante pueden verse pedidos "sin productos". Se confirma antes de mostrarlo.
+    nuevos.forEach(p=>{ if(p.productos_pedido.length) delete S.vacios[p.id]; });
+    if(!reintento && nuevos.some(p=>!p.productos_pedido.length && !S.vacios[p.id])){
+      await new Promise(ok=>setTimeout(ok,2500)); return cargar(true);
+    }
+    nuevos.forEach(p=>{ if(!p.productos_pedido.length) S.vacios[p.id]=true; });
+    S.pedidos=nuevos;
+    S.perfiles={}; (rp.data||[]).forEach(x=>{S.perfiles[x.id]=x.nombre;});
+    S.anio=anio; S.mes=mes; S.offline=false;
+    S.sincro=S.pedidos.reduce((a,p)=>(p.sincronizado_en&&(!a||p.sincronizado_en>a))?p.sincronizado_en:a,null);
+    guardarSnap();
+  }catch(e){
+    if(esAuthError(e)){ await sb.auth.signOut({scope:'local'}); throw e; }
+    const snap=leerSnap();
+    if(snap){ S.pedidos=snap.pedidos.map(prep); S.anio=snap.anio; S.mes=snap.mes; S.perfiles=snap.perfiles||{}; S.sincro=snap.sincro; S.offline=true; S.snapT=snap.t; }
+    else throw e;
+  }
+}
+function programarRecarga(){
+  clearTimeout(tRec);
+  tRec=setTimeout(async()=>{
+    if(S.busy) return programarRecarga();
+    try{ await cargar(); renderTodo(); }catch(e){}
+  },800);
+}
+function suscribir(){
+  try{
+    if(canal) sb.removeChannel(canal);
+    canal=sb.channel('mrgifts-v5p-cambios');
+    ['v5p_pedidos','v5p_etapas','v5p_fotos'].forEach(t=>canal.on('postgres_changes',{event:'*',schema:'public',table:t},programarRecarga));
+    canal.subscribe();
+  }catch(e){}
+}
+
+/* ================= BÚSQUEDA ================= */
+function puntuar(idx,tokens){
+  let total=0;
+  for(const t of tokens){
+    if(idx.texto.includes(t)){ total+=2; continue; }
+    if(t.length>=4 && idx.palabras.some(w=>Math.abs(w.length-t.length)<=2 && lev(w,t)<=1)){ total+=1; continue; }
+    return 0;
+  }
+  return total;
+}
+function grupo(p){ const e=efectivo(p); return e==='cerrado'?3:e==='entregado'?2:e==='espera'?1:0; }
+const NOMBRE_GRUPO=['Para hoy y en trabajo','En espera (todavía no toca)','Entregados','Cerrados (entregados y pagados)'];
+function comparar(a,b){
+  const ga=grupo(a), gb=grupo(b);
+  if(ga!==gb) return ga-gb;
+  if(a.fecha_entrega!==b.fecha_entrega){ const r=a.fecha_entrega<b.fecha_entrega?-1:1; return ga>=2?-r:r; }
+  return a.numero-b.numero;
+}
+function filtrar(){
+  const tokens=norm(S.q).split(/\s+/).filter(Boolean);
+  let arr=S.pedidos.filter(p=>!S.destino||p.destino===S.destino).map(p=>({p,s:tokens.length?puntuar(p._idx,tokens):1})).filter(x=>x.s>0);
+  return {arr,tokens};
+}
+
+/* ================= PANTALLAS ================= */
+function pantallaLogin(msg){
+  $('#app').innerHTML=`<div class="login"><img class="logo" src="icon-192.png" alt="">
+    <h1>Mr Gifts</h1><p class="sub">Administración de pedidos</p>
+    <label>Correo<input id="lg-mail" type="email" autocomplete="username" inputmode="email" autocapitalize="off"></label>
+    <label>Contraseña<input id="lg-pass" type="password" autocomplete="current-password"></label>
+    <button class="btn neg" data-act="login">Entrar</button>
+    <div class="err" id="lg-err">${esc(msg||'')}</div></div>`;
+}
+function pantallaNombre(){
+  $('#app').innerHTML=`<div class="login"><img class="logo" src="icon-192.png" alt="">
+    <h1>¡Bienvenido!</h1><p class="sub">¿Cómo te llamas? Tu nombre aparecerá junto a las etapas que apruebes.</p>
+    <label>Tu nombre<input id="nm" type="text" maxlength="30" autocomplete="given-name"></label>
+    <button class="btn neg" data-act="guardar-nombre">Continuar</button>
+    <div class="err" id="nm-err"></div></div>`;
+}
+function armarCascaron(){
+  S.tab='pedidos';
+  $('#app').innerHTML=`
+  <header id="cab"><div class="tit"><b>Mr Gifts · PRUEBA 5.0</b><small id="sub"></small></div>
+    <button data-act="refresh" aria-label="Actualizar">⟳</button><button data-act="menu" aria-label="Menú">⋮</button></header>
+  <div id="off" hidden></div>
+  <nav class="tabs"><button data-act="tab" data-tab="pedidos" class="on">Pedidos</button><button data-act="tab" data-tab="calendario">Calendario</button><button data-act="tab" data-tab="inventario">Inventario</button></nav>
+  <main>
+    <section id="v-pedidos">
+      <div class="sync"><span id="sync-txt"></span><button data-act="sync" id="sync-btn">⟳ Actualizar desde la hoja</button></div>
+      <div class="filtros"><input id="q" type="search" placeholder="Buscar código, producto, color, lugar…" autocomplete="off">
+        <select id="f-dest"><option value="">Todos los destinos</option><option value="Tienda/Delivery">Tienda / Delivery</option><option value="Paqueteria">Paquetería</option><option value="Departamental">Departamental</option></select></div>
+      <div id="chips"></div><div id="lista"></div>
+    </section>
+    <section id="v-calendario" hidden>
+      <div class="filtros"><input id="qc" type="search" placeholder="Buscar código, producto, color, lugar…" autocomplete="off">
+        <select id="f-dest-c"><option value="">Todos los destinos</option><option value="Tienda/Delivery">Tienda / Delivery</option><option value="Paqueteria">Paquetería</option><option value="Departamental">Departamental</option></select></div>
+      <div id="cal"></div><div id="dia-lista"></div></section>
+    <section id="v-inventario" hidden></section>
+  </main>
+  <div id="detalle" class="sheet" hidden></div><div id="modal" class="modal" hidden></div>`;
+  $('#q').value=S.q; $('#f-dest').value=S.destino; $('#qc').value=S.qc; $('#f-dest-c').value=S.destc;
+}
+
+/* ================= TARJETAS ================= */
+const SIGUIENTE={espera:'armado',pendiente:'armado',armando:'armado',armado:'empaquetado',empaquetado:'entregado'};
+const TXT_ACCION={armado:'Aprobar Armado',empaquetado:'Aprobar Empaquetado',entregado:'Marcar Entregado'};
+function destinoAccion(p){ return SIGUIENTE[efectivo(p)]; }
+function etiquetaAccion(p){ return TXT_ACCION[destinoAccion(p)]||''; }
+function resumenProductos(p){
+  const ps=p.productos_pedido; if(!ps.length) return 'Sin productos';
+  const a=ps[0]; const nom=(a.nombre_o_diseno||'').split('\n')[0].slice(0,45);
+  const linea=[a.cantidad!=null?a.cantidad+'×':'',a.modelo,a.llavero?(sinLlavero(a)?'sin llavero':'con llavero'):''].filter(Boolean).join(' ');
+  return esc([linea,nom].filter(Boolean).join(' · '))+(ps.length>1?` <b>(+${ps.length-1} más)</b>`:'');
+}
+function estadoEtapa(p,etapa,minRango){
+  const et=etapaDe(p,etapa), ef=efectivo(p);
+  if(et) return '✓ '+esc(quien(et.aprobado_por));
+  if(RANK[ef]>=minRango) return '✓ según la hoja';
+  if(etapa==='armado'&&ef==='armando') return '⏳ en proceso';
+  return '○';
+}
+function progreso(p){
+  const req=requeridas(p);
+  const f=req.length?` · Fotos ${req.length-faltantes(p).length}/${req.length}`:'';
+  return `Armado ${estadoEtapa(p,'armado',3)} · Empaq. ${estadoEtapa(p,'empaquetado',4)}${f}`;
+}
+function capital(t){ t=String(t||'').trim(); return t?t.charAt(0).toUpperCase()+t.slice(1).toLowerCase():''; }
+function tarjeta(p,modoDia){
+  const ef=efectivo(p), info=ESTADO[ef];
+  const acc=ef==='cerrado'?'<div class="hecho">✓ Entregado y pagado</div>':ef==='entregado'
+    ?'<div class="hecho">✓ Entregado</div>'
+    :`<button class="accion" data-act="avanzar" data-id="${p.id}" data-txt="${esc(etiquetaAccion(p))}">${esc(etiquetaAccion(p))}</button>`;
+  return `<article class="card ${ef}" data-act="abrir" data-id="${p.id}">
+    <div class="c-top"><div><div class="cod">${esc(p.codigo)}</div><span class="lugar">${esc(p.lugar_entrega)}</span></div>
+    <span class="badge">${esc(info.t)}</span></div>
+    <div class="meta">Entrega: <b>${esc(modoDia&&p.dia_entrega?capital(p.dia_entrega):fmtCorta(p.fecha_entrega))}</b> · ${esc((DESTINO[p.destino]||{}).t||'')}</div>
+    <div class="resumen">${resumenProductos(p)}</div>
+    <div class="prog">${progreso(p)}</div>${acc}</article>`;
+}
+
+/* ================= RENDER ================= */
+function resumenPedidos(){ if(!S.pedidos.length) return ''; const u=S.pedidos.reduce((a,p)=>p.numero>a.numero?p:a,S.pedidos[0]); return S.pedidos.length+' pedidos · último '+u.codigo; }
+function renderSync(){
+  const t=$('#sync-txt'); if(!t) return;
+  t.textContent=(S.sincro?'Hoja leída: '+fmtHora(S.sincro):'Aún no se ha leído la hoja')+(S.pedidos.length?' · '+resumenPedidos():'')+(enHorarioAuto()?'':' · fuera de horario (8:00–17:00): la hoja no se lee sola, usa el botón');
+  let b=$('#aviso-hoja'); const n=(S.alertasHoja||[]).length;
+  if(n&&!b){ b=document.createElement('button'); b.id='aviso-hoja'; b.className='aviso-hoja'; b.dataset.act='ver-alertas'; t.parentNode.insertBefore(b,$('#sync-btn')); }
+  if(b){ if(n) b.textContent='⚠ '+n+(n===1?' aviso':' avisos'); else b.remove(); }
+}
+function scriptListo(){ return /^https:\/\/script\.google\.com\//.test(SYNC_URL); }
+let v5Handshake=false;
+async function llamarScript(cuerpo){
+  if(!scriptListo())throw new Error('Configura la URL /exec del script de PRUEBA');
+  if(!v5Handshake){const check=await fetch(SYNC_URL,{cache:'no-store'});let x;try{x=await check.json();}catch(e){throw new Error('URL incorrecta: no corresponde al prototipo v5.0. No se envió ninguna orden.');}if(x.prototipo!=='MRG5P')throw new Error('URL incorrecta: no corresponde al prototipo. No se envió ninguna orden.');v5Handshake=true;}
+
+  const ses=await sb.auth.getSession(); const token=ses.data&&ses.data.session?ses.data.session.access_token:'';
+  const resp=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:token,prototipo:'MRG5P'},cuerpo))});
+  const r=await resp.json();if(r.prototipo!=='MRG5P')throw new Error('Respuesta de script no autorizado para prueba.');return r;
+}
+function guardarAlertas(r){ if(r&&r.alertas){ S.alertasHoja=r.alertas; renderSync(); } }
+async function actualizarDesdeHoja(){
+  if(sinConexion()) return;
+  if(!scriptListo()){ aviso('Falta conectar el botón con la hoja (lo configura quien administra la app).','err'); return; }
+  const btn=$('#sync-btn'); if(btn){ btn.disabled=true; btn.textContent='Leyendo la hoja… (unos segundos)'; }
+  try{
+    const r=await llamarScript({accion:'sincronizar'});
+    if(!r.ok) throw new Error(r.error||'No se pudo leer la hoja.');
+    await cargar(); renderTodo();
+    aviso(r.omitido?r.mensaje:'Hoja actualizada ✓ ('+r.pedidos+' pedidos'+(r.ultimo?', último '+r.ultimo:'')+')');
+    if(!r.omitido){ guardarAlertas(r); if(r.alertas&&r.alertas.length) mostrarAlertasHoja(r.alertas); }
+  }catch(e){ aviso(msgError(e),'err'); }
+  finally{ const b=$('#sync-btn'); if(b){ b.disabled=false; b.textContent='⟳ Actualizar desde la hoja'; } }
+}
+/* Revisión automática: cada 2 minutos y SOLO de 8:00 a 17:00 (hora de Bolivia), con la app abierta, pregunta si la hoja cambió.
+   Si cambió, el script la lee UNA vez para todos. Fuera de ese horario solo funciona el botón "Actualizar desde la hoja". */
+const AUTO_MS=(typeof window.__AUTO_MS==='number'&&window.__AUTO_MS>0)?window.__AUTO_MS:120000;
+const HORARIO_AUTO={desde:8,hasta:17};
+function horaBolivia(){ return typeof window.__HORA==='number'?window.__HORA:new Date(Date.now()-4*3600*1000).getUTCHours(); }   // Bolivia = UTC-4 todo el año
+function enHorarioAuto(){ const h=horaBolivia(); return h>=HORARIO_AUTO.desde&&h<HORARIO_AUTO.hasta; }
+let tAuto=null;
+function iniciarAuto(){ if(tAuto) return; tAuto=setInterval(()=>autoRevisar(),AUTO_MS); }
+/* forzar=true solo lo usa el pintado (para ver el resultado enseguida aunque sea fuera de horario) */
+async function autoRevisar(forzar){
+  if(!S.user||!$('#cab')||document.hidden||!navigator.onLine||!scriptListo()||S.autoBusy||S.busy) return;
+  if(forzar!==true&&!enHorarioAuto()) return;
+  S.autoBusy=true;
+  try{
+    const r=await llamarScript({accion:'auto',forzar:forzar===true});
+    if(r&&r.ok&&r.sincronizado){ guardarAlertas(r); await cargar(); renderTodo(); }
+  }catch(e){ /* sin internet o el script no respondió: se vuelve a intentar en la próxima revisión */ }
+  finally{ S.autoBusy=false; }
+}
+function mostrarAlertasHoja(lista){
+  const m=$('#modal'); m.hidden=false;
+  m.innerHTML=`<div class="box"><h3>⚠ Revisa la hoja</h3><div class="nota">Al leerla se encontró esto. Si algo no está bien, corrígelo en la hoja y vuelve a actualizar.</div>
+    <ul style="margin:10px 0;padding-left:18px">${lista.map(a=>'<li style="margin-bottom:6px">'+esc(a)+'</li>').join('')}</ul>
+    <button class="btn neg" data-act="cerrar-modal">Entendido</button></div>`;
+}
+function renderCab(){
+  const mesTxt=S.anio?MESES[S.mes-1]+' '+S.anio:'sin pedidos';
+  $('#sub').textContent=(S.perfil?S.perfil.nombre+' · ':'')+mesTxt+(S.sincro?' · hoja: '+fmtHora(S.sincro):'');
+  const off=$('#off');
+  if(S.offline){ off.hidden=false; off.textContent='Sin conexión: solo puedes mirar. Datos de '+fmtHora(S.snapT)+'.'; } else off.hidden=true;
+}
+function renderLista(){
+  const {arr}=filtrar(); const buscando=!!S.q.trim();
+  const cnt={'':0}; ORDEN_ESTADOS.forEach(k=>{cnt[k]=0;});
+  arr.forEach(x=>{ const e=efectivo(x.p); cnt[e]++; if(buscando||e!=='cerrado') cnt['']++; });
+  const chip=(k,t)=>`<button class="chip ${S.estado===k?'on':''}" data-act="chip" data-e="${k}">${t}<i>${cnt[k]||0}</i></button>`;
+  $('#chips').innerHTML=chip('','Todos')+ORDEN_ESTADOS.map(k=>chip(k,k==='cerrado'?'Cerrados':ESTADO[k].t)).join('');
+  let lst=arr.filter(x=>S.estado?efectivo(x.p)===S.estado:(buscando||efectivo(x.p)!=='cerrado'));
+  if(S.q.trim()) lst.sort((a,b)=>b.s-a.s||comparar(a.p,b.p)); else lst.sort((a,b)=>comparar(a.p,b.p));
+  let ult=-1;
+  const html=lst.map(x=>{ let h=''; if(!S.q.trim()){ const g=grupo(x.p); if(g!==ult){ ult=g; const n=lst.filter(y=>grupo(y.p)===g).length; h=`<h3 class="sec">${NOMBRE_GRUPO[g]} (${n})</h3>`; } } return h+tarjeta(x.p); }).join('');
+  $('#lista').innerHTML=lst.length?html:
+    `<div class="vacio">${S.pedidos.length?'No hay pedidos con ese filtro.':'Todavía no hay pedidos.<br>La hoja se sincroniza una vez al día.'}</div>`;
+}
+const SEMANA=[['LUN','Lunes'],['MAR','Martes'],['MIE','Miércoles'],['JUE','Jueves'],['VIE','Viernes'],['SAB','Sábado']];
+const COLORES_CAL=['pendiente','armando','armado','empaquetado'];   // morado, amarillo y verde (verde claro = Armado, verde = Empaquetado)
+function claveDia(p){ const t=String(p.dia_entrega||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().slice(0,3); return SEMANA.some(d=>d[0]===t)?t:'---'; }
+function filtrarCal(){
+  const tokens=norm(S.qc).split(/\s+/).filter(Boolean);
+  return S.pedidos.filter(p=>COLORES_CAL.indexOf(efectivo(p))>=0 && (!S.destc||p.destino===S.destc) && (!tokens.length||puntuar(p._idx,tokens)>0));
+}
+function renderCalendario(){
+  const vis=filtrarCal(), buscando=!!(S.qc.trim()||S.destc);
+  const por={}; vis.forEach(p=>{ const k=claveDia(p); (por[k]=por[k]||[]).push(p); });
+  const hoyK=['DOM','LUN','MAR','MIE','JUE','VIE','SAB'][new Date().getDay()];
+  if(!S.semSel){ S.semSel=SEMANA.some(d=>d[0]===hoyK)?hoyK:((SEMANA.find(d=>(por[d[0]]||[]).length)||SEMANA[0])[0]); }
+  const dias=SEMANA.concat((por['---']||[]).length?[['---','Sin día']]:[]);
+  $('#cal').innerHTML='<div class="sem">'+dias.map(d=>`<button data-act="dia-sem" data-d="${d[0]}" class="${d[0]===hoyK?'hoy ':''}${d[0]===S.semSel?'sel':''}">${d[1]}<span class="n">${(por[d[0]]||[]).length}</span></button>`).join('')+'</div>'+
+    '<div class="nota" style="margin-bottom:10px">Se muestran los pedidos Pendientes (morado), En proceso (amarillo), Armados y Empaquetados (verde), según la columna DÍA DE ENTREGA de la hoja.</div>';
+  const nombre=(dias.find(d=>d[0]===S.semSel)||[0,''])[1], sel=(por[S.semSel]||[]).slice().sort((a,b)=>a.numero-b.numero);
+  $('#dia-lista').innerHTML=`<h3 class="sec">Entregas del ${esc(nombre.toLowerCase())} (${sel.length})</h3>`+
+    (sel.length?sel.map(x=>tarjeta(x,true)).join(''):'<div class="vacio">'+(buscando?'Ningún pedido de ese día coincide con la búsqueda.'+(dias.filter(d=>(por[d[0]]||[]).length).length?'<br>Hay coincidencias en: '+esc(dias.filter(d=>(por[d[0]]||[]).length).map(d=>d[1]+' ('+por[d[0]].length+')').join(', '))+'.':''):'No hay pedidos para ese día.')+'</div>');
+}
+function renderTodo(){
+  if(!$('#cab')) return;
+  renderCab(); renderSync(); renderLista(); if(S.tab==='calendario') renderCalendario();
+  if(S.detalleId) renderDetalle(true);
+}
+
+/* ================= DETALLE ================= */
+function sinLlavero(x){ const v=String(x.llavero||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase(); return v==='SIN'||v.indexOf('SIN ')===0; }
+function valorLlavero(x){ return sinLlavero(x)?'<span class="sinll">SIN <small>· no lleva llavero</small></span>':(esc(x.llavero)||'—'); }
+const ROTULO={ninguno:'Sin marcar',amarillo:'En proceso',verde:'✓ Listo'};
+function colorHoja(x,campo){ const c=x.marcas&&x.marcas[campo]; return c==='verde'||c==='amarillo'?c:'ninguno'; }
+// Cada dato muestra el color que tiene en la hoja (solo para ver; el color se cambia con los botones de Armado y Empaquetado).
+function mk(p,x,campo){
+  if(campo==='llavero' && sinLlavero(x)) return '';          // sin llavero: no hay nada que marcar
+  const est=colorHoja(x,campo);
+  return `<span class="tk ${est}">${ROTULO[est]}</span>`;
+}
+/* ---- Pintar la hoja desde los botones de etapa (solo si el administrador lo activó en el script) ---- */
+function itemsPintado(p,tipo){
+  const esp=x=>({nombre_o_diseno:x.nombre_o_diseno,modelo:x.modelo,codigo_producto:x.codigo_producto});
+  if(tipo==='empaquetado'){ const x=p.productos_pedido.find(y=>y.fila_hoja===p.fila_hoja); return [{campo:'codigo_pedido',estado:'verde',fila:p.fila_hoja,esperado:x?esp(x):{}}]; }
+  const estado=tipo==='armado'?'verde':'amarillo';
+  return p.productos_pedido.map(x=>({campo:'nombre',estado:estado,fila:x.fila_hoja,esperado:esp(x)}));
+}
+/* Devuelve {pintado, desactivado, mensaje}. Si la hoja cambió, se lee de nuevo y se reintenta una vez. */
+async function pintarHoja(id,tipo,reintento){
+  if(!scriptListo()) return {desactivado:true,mensaje:'Falta conectar la app con la hoja.'};
+  const p=S.pedidos.find(x=>x.id===id); if(!p) return {pintado:false,mensaje:'No se encontró el pedido.'};
+  const items=itemsPintado(p,tipo); if(!items.length) return {pintado:false,mensaje:'El pedido no tiene productos para pintar.'};
+  try{
+    const r=await llamarScript({accion:'pintar',anio:p.anio,mes:p.mes,codigo:p.codigo,items:items});
+    if(!r.ok) throw new Error(r.error||'No se pudo pintar la hoja.');
+    if(typeof r.pintado!=='boolean') return {pintado:false,mensaje:'el script de Google publicado es una versión vieja y no entiende la orden de pintar. En el editor del script: Implementar → Administrar implementaciones → lápiz → Versión: Nueva versión → Implementar.'};
+    if(r.motivo==='desactivado') return {desactivado:true,mensaje:r.mensaje};
+    if(r.pintado){ setTimeout(()=>autoRevisar(true),11000); return {pintado:true,avisos:r.inventarioAvisos||[]}; }
+    if(r.motivo==='cambio'&&!reintento){
+      try{ await llamarScript({accion:'sincronizar'}); await cargar(); renderTodo(); }catch(e2){}
+      return pintarHoja(id,tipo,true);
+    }
+    return {pintado:false,mensaje:r.mensaje||'No se pintó la hoja.'};
+  }catch(e){ return {pintado:false,mensaje:msgError(e)}; }
+}
+async function pintarYAvisar(id,tipo,silencioDesactivado){
+  const r=await pintarHoja(id,tipo);
+  if(r.pintado) aviso('Pintado también en la hoja ✓');
+  else if(r.desactivado){ if(!silencioDesactivado) aviso(r.mensaje||'Pintar la hoja está desactivado.','err'); }
+  else aviso('No se pintó la hoja: '+r.mensaje+' (en la app sí quedó guardado)','err');
+  return r;
+}
+async function marcarEnProceso(id){
+  if(sinConexion()||S.busy) return;
+  S.busy=true; renderDetalle(true);
+  try{ const r=await pintarHoja(id,'armando');
+    if(r.pintado) aviso(r.avisos?.length?'Marcado; revisar inventario: '+r.avisos.join(' | '):'Marcado en proceso ✓ · reserva registrada cuando hay stock.',r.avisos?.length?'err':undefined);
+    else aviso(r.desactivado?(r.mensaje||'Pintar la hoja está desactivado: no se pudo marcar.'):'No se pudo marcar en la hoja: '+r.mensaje,'err'); }
+  finally{ S.busy=false; renderDetalle(true); }
+}
+function panelArmado(p){
+  const a=etapaDe(p,'armado'), ef=efectivo(p);
+  const fila=(t,v,b)=>`<div class="f"><dt>${t}</dt><dd><span class="v">${v}</span>${b}</dd></div>`;
+  const prods=p.productos_pedido.map((x,i)=>`<div class="prod"><div class="num">Producto ${i+1} de ${p.productos_pedido.length}</div>
+    <dl class="kv sep">${fila('Nombre o diseño',esc(x.nombre_o_diseno)||'—',mk(p,x,'nombre'))}${fila('Modelo',esc([x.modelo,x.codigo_producto].filter(Boolean).join(' · '))||'—',mk(p,x,'modelo'))}${fila('Llavero',valorLlavero(x),mk(p,x,'llavero'))}${fila('Color',esc(x.color)||'—',mk(p,x,'color'))}${fila('Cantidad',x.cantidad!=null?esc(x.cantidad):'—',mk(p,x,'cantidad'))}${fila('Diseño o color',esc(x.diseno_o_color)||'—',mk(p,x,'diseno'))}</dl></div>`).join('')||'<div class="vacio">Sin productos.</div>';
+  let pie='';
+  if(a) pie=`<div class="ok">✓ Armado aprobado por ${esc(quien(a.aprobado_por))} · ${esc(fmtHora(a.aprobado_en))}</div>`;
+  else if(RANK[ef]>=3) pie='<div class="ok">✓ Armado aprobado según la hoja</div>';
+  else if(ef==='armando') pie='<div class="nota"><b>⏳ En proceso</b> según la hoja (NOMBRE O DISEÑO en amarillo).</div>';
+  const btn=(RANK[ef]<3)?`${RANK[ef]<2?`<button class="btn" data-act="en-proceso" data-id="${p.id}">⏳ Marcar En proceso</button>`:''}<button class="btn neg" data-act="avanzar" data-id="${p.id}" data-txt="Aprobar Armado">Aprobar Armado</button>`:'';
+  return `<div class="panel arm"><h4>1 · ARMADO <small>Verifica que tenga todo lo del pedido</small></h4>${prods}${pie}${btn}</div>`;
+}
+function textoGrupo(p){
+  const t=p.telefono, tx=t===undefined?(S.offline?'(sin conexión)':'(falta ejecutar supabase_migracion_v4_5.sql)'):(String(t||'').trim()||'(sin número en la hoja)');
+  return [p.codigo,tx,bs(p.saldo)].join('\n');
+}
+function cajaGrupo(p){
+  return `<div class="grupo"><div class="t">Mensaje para el grupo (pedido · celular · saldo)</div><pre>${esc(textoGrupo(p))}</pre>
+    <div class="bt"><button class="btn" data-act="copiar-grupo" data-id="${p.id}">📋 Copiar datos</button><button class="btn neg" data-act="foto-grupo" data-id="${p.id}">📷 Foto y compartir</button></div></div>`;
+}
+async function copiarTexto(t){
+  try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(t); return true; } }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; }
+}
+function fotoGrupo(id){ aviso('Prueba: las fotos se pueden cargar en Entregado; no se comparten al grupo real.','err'); return;
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.setAttribute('capture','environment'); S.inp=inp;
+  inp.onchange=()=>{ if(inp.files&&inp.files[0]) prepararGrupo(id,inp.files[0]); };
+  inp.click();
+}
+async function prepararGrupo(id,file){
+  const p=S.pedidos.find(x=>x.id===id); if(!p) return;
+  let blob; try{ blob=await reducir(file,1280,0.85); }catch(e){ blob=file; }
+  const f=new File([blob],p.codigo+'.jpg',{type:'image/jpeg'});
+  if(S.grupo&&S.grupo.url) URL.revokeObjectURL(S.grupo.url);
+  S.grupo={id:id,file:f,url:URL.createObjectURL(f)};
+  const m=$('#modal'); m.hidden=false;
+  m.innerHTML=`<div class="box vgrupo"><h3>Enviar al grupo</h3><img src="${S.grupo.url}" alt="Foto del paquete">
+    <div class="grupo"><pre>${esc(textoGrupo(p))}</pre></div>
+    <button class="btn neg" data-act="compartir-grupo">Compartir al grupo</button>
+    <button class="btn" data-act="copiar-grupo" data-id="${p.id}">📋 Copiar datos</button><button class="btn" data-act="cerrar-modal">Cerrar</button>
+    <div class="nota">Se abre el menú de compartir del teléfono: elige WhatsApp y el grupo. Si la foto llega sin texto, pega los datos copiados.</div></div>`;
+}
+async function compartirGrupo(){ aviso('Compartir al grupo real está desactivado en la prueba.','err'); return;
+  const g=S.grupo; if(!g) return; const p=S.pedidos.find(x=>x.id===g.id); if(!p) return; const texto=textoGrupo(p);
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[g.file]})){ await navigator.share({files:[g.file],text:texto}); const m=$('#modal'); if(m) m.hidden=true; return; }
+  }catch(e){ if(e&&e.name==='AbortError') return; }
+  const ok=await copiarTexto(texto);
+  aviso((ok?'Datos copiados. ':'')+'Este teléfono no permite compartir directo desde la app: mantén presionada la foto para guardarla y envíala junto con los datos.','err');
+}
+function panelEmpaquetado(p){
+  const ef=efectivo(p), arm=RANK[ef]>=3, e=etapaDe(p,'empaquetado');
+  const tienda=p.destino==='Tienda/Delivery';
+  const hoja=p.enlace_hoja?`<a class="btn" href="${esc(p.enlace_hoja)}" target="_blank" rel="noopener">${tienda?'Ver este pedido en la hoja':'Abrir datos del envío en la hoja'}</a>
+    <div class="nota">Ábrelo con la cuenta de Google que tiene acceso a la hoja (si dice “necesitas acceso”, cambia de cuenta).</div>`:'';
+  const pie=e?`<div class="ok">✓ Empaquetado aprobado por ${esc(quien(e.aprobado_por))} · ${esc(fmtHora(e.aprobado_en))}</div>`:(RANK[ef]>=4?'<div class="ok">✓ Empaquetado aprobado según la hoja</div>':'');
+  const btn=(ef==='armado')?`<button class="btn neg" data-act="avanzar" data-id="${p.id}" data-txt="Aprobar Empaquetado">Aprobar Empaquetado</button>`:'';
+  const bloq=(!arm)?'<div class="nota"><b>🔒 Bloqueado:</b> primero se debe aprobar el Armado.</div>':'';
+  return `<div class="panel emp ${(!arm)?'bloq':''}"><h4>2 · EMPAQUETADO <small>${tienda?'Papel kraft':'Papel kraft o caja'}</small></h4>
+    <dl class="kv"><dt>Código</dt><dd><b>${esc(p.codigo)}</b></dd><dt>Lugar de entrega</dt><dd>${esc(p.lugar_entrega)}</dd>
+    <dt>Entrega</dt><dd>${esc(fmtCorta(p.fecha_entrega))}</dd></dl>
+    <div style="margin-top:8px">${tienda?'Saldo a escribir en el producto:':'Saldo (solo para ver):'}</div><div class="saldo">${esc(bs(p.saldo))}</div>
+    ${cajaGrupo(p)}${hoja}${bloq}<button class="btn" data-act="v5-plan-open" data-ref="${esc(p.codigo)}">Confirmar insumos del pedido</button>${pie}${btn}</div>`;
+}
+function panelEntrega(p){
+  const req=requeridas(p), falt=faltantes(p), ef=efectivo(p), emp=RANK[ef]>=4;
+  const slots=req.map(t=>{
+    const f=fotoDe(p,t);
+    return `<div class="foto"><div class="t"><span>${esc(FOTO_NOMBRE[t])}</span><span>${f?'✓':'Falta'}</span></div>
+      <div class="vista" ${f?`data-act="ver-foto" data-ruta="${esc(f.ruta)}"`:''}>${f?`<img data-ruta="${esc(f.ruta)}" data-ver="${esc(f.creado_en||'')}" alt="${esc(FOTO_NOMBRE[t])}" hidden>`:'Sin foto'}</div>
+      <div class="bt"><button data-act="foto" data-id="${p.id}" data-tipo="${t}" data-cam="1">📷 Cámara</button><button data-act="foto" data-id="${p.id}" data-tipo="${t}">🖼 Galería</button>
+      ${f?`<button class="q" data-act="quitar-foto" data-id="${p.id}" data-tipo="${t}" aria-label="Quitar foto">🗑</button>`:''}</div></div>`;
+  }).join('');
+  let accion='';
+  if(ef==='cerrado') accion=`<div class="ok">✓ Entregado y pagado (cerrado en la hoja)</div>`;
+  else if(ef==='entregado') accion=`<div class="ok">✓ Entregado</div>`;
+  else if(ef==='empaquetado') accion=`<button class="btn neg" data-act="avanzar" data-id="${p.id}" data-txt="Marcar Entregado">Marcar Entregado</button>
+    ${falt.length?`<div class="nota">Faltan fotos: ${esc(falt.map(t=>FOTO_NOMBRE[t]).join(', '))}</div>`:''}`;
+  else accion=`<div class="nota"><b>🔒</b> Se podrá marcar cuando el pedido esté Empaquetado.</div>`;
+  const manual=`<details style="margin-top:10px"><summary>Corregir el estado de la app (si te equivocaste)</summary>
+    <select id="est-man" data-id="${p.id}" style="width:100%;padding:10px;border:2px solid #000;border-radius:10px;margin-top:6px">
+    ${ESTADOS_APP.map(k=>`<option value="${k}" ${p.estado===k?'selected':''}>${ESTADO[k].t}</option>`).join('')}</select>
+    <div class="nota">Si la hoja está más adelantada, manda la hoja. La base de datos no deja saltarse etapas ni entregar sin fotos.</div></details>`;
+  return `<div class="panel ent ${emp||p.estado==='entregado'?'':''}"><h4>3 · ENTREGADO <small>${requeridas(p).length?'Fotos de comprobante':'No requiere fotos'}</small></h4>
+    ${req.length?`<div class="fotos">${slots}</div>`:'<div class="nota">Tienda / Delivery no lleva fotos.</div>'}${accion}</div>`;
+}
+function renderDetalle(conservar){
+  const el=$('#detalle'); const p=S.pedidos.find(x=>x.id===S.detalleId);
+  if(!p){ cerrarDetalle(); return; }
+  const top=conservar?el.scrollTop:0;
+  el.hidden=false;
+  el.innerHTML=`<div class="bar"><button data-act="cerrar" aria-label="Volver">←</button><b>${esc(p.codigo)}</b><span class="badge" style="color:#000;background:var(--${ESTADO[efectivo(p)].v})">${esc(ESTADO[efectivo(p)].t)}</span></div>
+    <div class="in"><div class="meta" style="margin-bottom:10px"><b>${esc(p.lugar_entrega)}</b> · Entrega ${esc(fmtCorta(p.fecha_entrega))} · ${esc((DESTINO[p.destino]||{}).t||'')}</div>
+    ${panelArmado(p)}${panelEmpaquetado(p)}${panelEntrega(p)}</div>`;
+  el.scrollTop=top;
+  pintarFotos(p);
+}
+async function pintarFotos(p){
+  const imgs=[...document.querySelectorAll('#detalle img[data-ruta]')]; if(!imgs.length) return;
+  const falta=imgs.filter(i=>!S.urls[i.dataset.ruta+'|'+i.dataset.ver]);
+  if(falta.length){
+    try{
+      const r=await sb.storage.from('mrgifts-v5p-fotos').createSignedUrls(falta.map(i=>i.dataset.ruta),3600);
+      if(r.data) r.data.forEach(x=>{ const im=falta.find(i=>i.dataset.ruta===x.path); if(im&&x.signedUrl) S.urls[im.dataset.ruta+'|'+im.dataset.ver]=x.signedUrl; });
+    }catch(e){}
+  }
+  imgs.forEach(i=>{ const u=S.urls[i.dataset.ruta+'|'+i.dataset.ver]; if(u){ i.src=u; i.hidden=false; i.onerror=()=>{i.hidden=true;}; } });
+}
+function abrirDetalle(id){
+  S.detalleId=id; renderDetalle(false);
+  if(!S.pushed){ history.pushState({d:1},''); S.pushed=true; }
+}
+function cerrarDetalle(){
+  if(S.pushed){ history.back(); return; }
+  S.detalleId=null; const el=$('#detalle'); if(el) el.hidden=true;
+}
+window.addEventListener('popstate',()=>{
+  S.pushed=false; S.detalleId=null;
+  const d=$('#detalle'); if(d) d.hidden=true;
+  const m=$('#modal'); if(m) m.hidden=true;
+  v5StopScan();
+  const v=$('#visor'); if(v) v.remove();
+  renderLista(); if(S.tab==='calendario') renderCalendario();
+});
+
+/* ================= ACCIONES ================= */
+function confirmar(el,fn){
+  if(el.dataset.conf==='1'){ fn(); return; }
+  el.dataset.conf='1'; const txt=el.textContent; el.dataset.txt0=txt; el.classList.add('conf');
+  el.textContent='¿Confirmar? Toca otra vez';
+  setTimeout(()=>{ if(el.isConnected){ el.dataset.conf=''; el.classList.remove('conf'); el.textContent=el.dataset.txt0; } },3500);
+}
+function sinConexion(){ if(S.offline||!navigator.onLine){ aviso('Sin conexión: por ahora solo puedes mirar.','err'); return true; } return false; }
+
+async function cambiarEstado(id,nuevo,conEtapa){
+  if(sinConexion()||S.busy) return;
+  const p=S.pedidos.find(x=>x.id===id); if(!p) return;
+  if(nuevo==='entregado'){ const f=faltantes(p); if(f.length){ aviso('Faltan fotos: '+f.map(t=>FOTO_NOMBRE[t]).join(', '),'err'); abrirDetalle(id); return; } }
+  if(nuevo==='empaquetado'&&!etapaDe(p,'armado')&&RANK[p.estado_hoja||'pendiente']<3){ aviso('Primero debe aprobarse el Armado.','err'); return; }
+  S.busy=true; let guardado=false;
+  try{
+    if(nuevo==='armado'||nuevo==='empaquetado'){const pr=await pintarHoja(id,nuevo);if(!pr.pintado)throw new Error(pr.mensaje||'No se confirmó en la hoja');if(pr.avisos?.length)throw new Error('Hoja marcada; revisar inventario: '+pr.avisos.join(' | '));}
+    if(conEtapa && !etapaDe(p,conEtapa)){
+      const r=await sb.from('v5p_etapas').insert({pedido_id:id,etapa:conEtapa});
+      if(r.error && r.error.code!=='23505') throw r.error;
+    }
+    const r2=await sb.from('v5p_pedidos').update({estado:nuevo}).eq('id',id).select('id');
+    if(r2.error) throw r2.error;
+    if(!r2.data||!r2.data.length) throw new Error('No se pudo guardar el cambio.');
+    aviso({armado:'Armado aprobado ✓',empaquetado:'Empaquetado aprobado ✓',entregado:'Marcado como Entregado ✓',pendiente:'Estado: Pendiente'}[nuevo]||'Guardado');
+    guardado=true;
+  }catch(e){ aviso(msgError(e),'err'); }
+  finally{ S.busy=false; try{ await cargar(); }catch(x){} renderTodo(); }
+  // La hoja se pinta y valida antes de guardar la etapa en el prototipo.   // Armado -> NOMBRE O DISEÑO en verde · Empaquetado -> CODIGO en verde
+}
+function avanzar(id){
+  const p=S.pedidos.find(x=>x.id===id); if(!p) return;
+  const dest=destinoAccion(p); if(!dest) return;
+  cambiarEstado(id,dest,dest==='entregado'?null:dest);
+}
+
+function reducir(file,max,q){
+  return new Promise((ok,ko)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      let w=img.naturalWidth,h=img.naturalHeight; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+      const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+      c.toBlob(b=>{ URL.revokeObjectURL(url); b?ok(b):ko(new Error('No se pudo procesar la foto')); },'image/jpeg',q);
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); ko(new Error('No se pudo leer la foto')); };
+    img.src=url;
+  });
+}
+function elegirFoto(id,tipo,camara){
+  if(sinConexion()) return;
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  if(camara) inp.setAttribute('capture','environment');
+  S.inp=inp;
+  inp.onchange=()=>{ if(inp.files&&inp.files[0]) subirFoto(id,tipo,inp.files[0]); };
+  inp.click();
+}
+async function subirFoto(id,tipo,file){
+  if(S.busy){ aviso('Espera un momento: se está guardando otra cosa.','err'); return; } S.busy=true; aviso('Subiendo foto…');
+  try{
+    const blob=await reducir(file,900,0.75), ruta=id+'/'+tipo+'.jpg';
+    const up=await sb.storage.from('mrgifts-v5p-fotos').upload(ruta,blob,{upsert:true,contentType:'image/jpeg'});
+    if(up.error) throw up.error;
+    const r=await sb.from('v5p_fotos').upsert({pedido_id:id,tipo:tipo,ruta:ruta,creado_en:new Date().toISOString()},{onConflict:'pedido_id,tipo'});
+    if(r.error) throw r.error;
+    aviso('Foto guardada ✓');
+  }catch(e){ aviso(msgError(e),'err'); }
+  finally{ S.busy=false; try{ await cargar(); }catch(x){} renderTodo(); }
+}
+async function quitarFoto(id,tipo){
+  if(sinConexion()||S.busy) return; const p=S.pedidos.find(x=>x.id===id); const f=p&&fotoDe(p,tipo); if(!f) return;
+  S.busy=true;
+  try{
+    await sb.storage.from('mrgifts-v5p-fotos').remove([f.ruta]);
+    const r=await sb.from('v5p_fotos').delete().eq('id',f.id); if(r.error) throw r.error;
+    aviso('Foto quitada');
+  }catch(e){ aviso(msgError(e),'err'); }
+  finally{ S.busy=false; try{ await cargar(); }catch(x){} renderTodo(); }
+}
+function verFoto(ruta){
+  const p=S.pedidos.find(x=>x.id===S.detalleId); const f=p&&p.fotos.find(x=>x.ruta===ruta); if(!f) return;
+  const u=S.urls[ruta+'|'+(f.creado_en||'')]; if(!u) return;
+  const v=document.createElement('div'); v.id='visor'; v.innerHTML=`<img src="${esc(u)}" alt=""><button data-act="cerrar-visor">✕</button>`;
+  document.body.appendChild(v);
+}
+
+/* ================= MENÚ, PERFIL, RESPALDO ================= */
+function abrirMenu(){
+  const m=$('#modal'); m.hidden=false;
+  m.innerHTML=`<div class="box"><h3>${esc(S.perfil?S.perfil.nombre:'')}</h3><div class="nota">${esc(S.user.email||'')}</div>
+    <label style="display:block;margin-top:10px;font-weight:700">Mi nombre<input id="mi-nombre" value="${esc(S.perfil?S.perfil.nombre:'')}" maxlength="30"></label>
+    <button class="btn" data-act="cambiar-nombre">Guardar nombre</button>
+    <button class="btn" data-act="exportar">Descargar respaldo del mes</button>
+    <button class="btn" data-act="sync-menu">Actualizar desde la hoja</button>
+    <button class="btn" data-act="cerrar-sesion">Cerrar sesión</button>
+    <button class="btn neg" data-act="cerrar-modal">Cerrar</button>
+    <div class="nota" style="text-align:center">Versión ${VERSION}${S.sincro?' · hoja sincronizada '+esc(fmtHora(S.sincro)):''}</div></div>`;
+}
+async function guardarNombre(nombre,errSel){
+  nombre=(nombre||'').trim(); if(!nombre){ if(errSel) $(errSel).textContent='Escribe tu nombre.'; return false; }
+  const r=await sb.from('v5p_perfiles').upsert({id:S.user.id,nombre:nombre},{onConflict:'id'});
+  if(r.error){ if(errSel) $(errSel).textContent=msgError(r.error); else aviso(msgError(r.error),'err'); return false; }
+  S.perfil={id:S.user.id,nombre:nombre}; S.perfiles[S.user.id]=nombre; return true;
+}
+function exportar(){
+  const datos={app:'Mr Gifts',exportado:new Date().toISOString(),anio:S.anio,mes:S.mes,
+    pedidos:S.pedidos.map(p=>({codigo:p.codigo,estado:p.estado,destino:p.destino,lugar_entrega:p.lugar_entrega,fecha_entrega:p.fecha_entrega,
+      etapas:p.etapas.map(e=>({etapa:e.etapa,aprobado_por:quien(e.aprobado_por),aprobado_en:e.aprobado_en})),
+      fotos:p.fotos.map(f=>({tipo:f.tipo,ruta:f.ruta}))}))};
+  const b=new Blob([JSON.stringify(datos,null,1)],{type:'application/json'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='respaldo-mrgifts-'+S.anio+'-'+p2(S.mes)+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
+/* ============== INVENTARIO V5P: prueba, sin tocar producción ============== */
+const V={data:null,busy:false,filter:'',tipo:'',only:false,plan:null,moving:null,scanner:null,stream:null,scanActive:false,request:null};
+const v5num=x=>x==null?'—':Number(x).toLocaleString('es-BO');
+const v5url='https://docs.google.com/spreadsheets/d/1A2oO1WIDDsBNObZ8TXIyY6NuvTIvqj7wwCAPTzIp0wM/edit#gid=51710201';
+async function v5Call(accion,datos={}){
+ const r=await llamarScript(Object.assign({accion},datos));if(!r.ok)throw new Error(r.error||'No se pudo completar');return r;
+}
+function v5Shell(){
+ const el=$('#v-inventario');if(!el)return;
+ el.innerHTML=`<div class="v5hero"><small>SOLO PRUEBAS • NOVIEMBRE 2026</small><h2>Inventario</h2><p>Existencias ficticias, reservas y movimientos.</p><div class="v5grid" id="v5-kpis"></div></div>
+ <div class="v5actions"><button class="btn neg" data-act="v5-mov">Registrar movimiento</button><button class="btn" data-act="v5-scan">Escanear QR</button><button class="btn" data-act="v5-load">Actualizar inventario</button></div>
+ <div class="nota" id="v5-msg"></div>
+ <div class="v5card"><h4>Consumir por pedido</h4><select id="v5-pedido"><option value="">Seleccionar pedido</option>${S.pedidos.map(p=>`<option value="${esc(p.codigo)}">${esc(p.codigo)} · ${esc(ESTADO[efectivo(p)].t)}</option>`).join('')}</select><div class="v5actions"><button class="btn" data-act="v5-plan-select">Confirmar insumos</button><button class="btn" data-act="v5-reconcile">Conciliar inventario por colores</button></div><button class="btn" data-act="v5-cancel">Cancelar seguimiento / liberar reserva</button><small>Rojo = cerrado y pagado; no cancela el pedido.</small></div>
+ <div class="v5card"><h4>Catálogo</h4><input type="search" id="v5-q" placeholder="Buscar código o artículo" value="${esc(V.filter)}"><select id="v5-tipo"><option value="">Todos</option><option value="MP">Materia prima</option><option value="INS">Insumos</option></select><label class="v5check"><input id="v5-only" type="checkbox" ${V.only?'checked':''}> Solo alertas</label><div id="v5-stock"></div></div>
+ <div class="v5card"><h4>Cajas de prueba</h4><div id="v5-cajas"></div></div>
+ <div class="v5card"><h4>Reservas activas</h4><div id="v5-res"></div></div>
+ <div class="v5card"><h4>Movimientos recientes</h4><div id="v5-movs"></div></div>
+ <div class="v5card"><h4>Informes y revisión</h4><div id="v5-alertas"></div><div class="v5actions"><button class="btn neg" data-act="v5-mail" data-txt="Enviar informe de prueba">Enviar informe PDF + CSV</button><button class="btn" data-act="v5-sheet">Abrir inventario formal</button><a class="btn" href="${v5url}" target="_blank" rel="noopener">Registro rápido (opcional)</a></div><small>Se enviará solo al correo configurado: mrgifts.bo@gmail.com.</small></div>`;
+ $('#v5-tipo').value=V.tipo;if(V.data)v5Render();
+}
+function v5StockRender(){
+ const el=$('#v5-stock');if(!el||!V.data)return;
+ const q=norm(V.filter);
+ const rows=V.data.items.filter(i=>(!V.tipo||i.tipo===V.tipo)&&(!q||norm(i.sku+' '+i.desc).includes(q))&&(!V.only||i.estado!=='DISPONIBLE'));
+ el.innerHTML=rows.map(i=>`<button class="v5stock" data-act="v5-item" data-sku="${esc(i.sku)}"><span><b>${esc(i.sku)}</b> · ${esc(i.desc)}<small>${esc(i.estado)} · ${esc(i.loc)} · margen ${Math.round(i.margin*100)}%</small></span><span class="v5numbers"><b>${v5num(i.disp)}</b><small>${v5num(i.fis)} físico · ${v5num(i.reservado)} reservado<br>${v5num(i.prud)} prudente</small></span></button>`).join('')||'<div class="nota">Sin resultados.</div>';
+}
+function v5Render(){
+ const d=V.data;if(!d||!$('#v5-kpis'))return;
+ $('#v5-kpis').innerHTML=`<div><small>Artículos contados</small><strong>${d.items.filter(i=>i.fis!==null).length}</strong></div><div><small>Por contar</small><strong>${d.items.filter(i=>i.fis===null).length}</strong></div><div><small>Reservas</small><strong>${d.reservas.length}</strong></div><div><small>Revisión</small><strong>${d.alertas.length}</strong></div>`;
+ $('#v5-cajas').innerHTML=d.boxes.map(b=>{const i=d.items.find(i=>i.sku===b.sku);return `<button class="v5stock" data-act="v5-box" data-qr="${esc(b.qr)}"><span><b>${esc(b.nombre)}</b><small>${esc(b.id)} · ${esc(b.qr)}</small></span><b>${v5num(i&&i.boxFis)}</b></button>`;}).join('');
+ $('#v5-res').innerHTML=d.reservas.length?d.reservas.map(r=>`<div class="v5line"><b>${esc(r.ref)}</b> · ${esc(r.sku)} <span>${v5num(r.qty)} u.</span></div>`).join(''):'<div class="nota">No hay reservas activas.</div>';
+ $('#v5-movs').innerHTML=d.mov.length?d.mov.slice(0,30).map(m=>`<div class="v5line"><div><b>${esc(m.tipo)} · ${esc(m.sku)}</b><small>${esc(m.ref)} · ${esc(m.usuario)} · ${esc(m.motivo)}</small></div><span>${m.net>0?'+':''}${v5num(m.net)}</span></div>`).join(''):'<div class="nota">No hay movimientos.</div>';
+ $('#v5-alertas').innerHTML=d.alertas.length?d.alertas.map(a=>`<div class="v5warn">${esc(a)}</div>`).join(''):'<div class="nota">Sin observaciones de sincronización registradas.</div>';
+ v5StockRender();
+}
+async function v5Load(){
+ if(V.busy)return;V.busy=true; const el=$('#v5-msg');if(el)el.textContent='Consultando inventario…';
+ try{V.data=await v5Call('v5_estado');if($('#v5-msg'))$('#v5-msg').textContent='Actualizado. Datos excluidos de producción.';v5Render();}
+ catch(e){if($('#v5-msg'))$('#v5-msg').textContent=msgError(e);aviso(msgError(e),'err');}
+ finally{V.busy=false;}
+}
+function v5Modal(html){const m=$('#modal');m.hidden=false;m.innerHTML='<div class="box v5modal">'+html+'</div>';return m;}
+function v5Select(items,sel){return '<option value="">Selecciona código</option>'+items.map(i=>`<option value="${esc(i.sku)}" ${i.sku===sel?'selected':''}>${esc(i.sku+' · '+i.desc)}</option>`).join('');}
+async function v5Movimiento(sku,loc){
+ if(!V.data){await v5Load();if(!V.data)return;}
+ const i=V.data.items.find(i=>i.sku===sku);
+ V.moving={sku:sku||'',loc:loc||i?.loc||'ALM-01'};
+ v5Modal(`<h3>Registrar movimiento</h3><p class="nota">Solo inventario de prueba. Para consumo de pedidos usa sus etapas y el plan de insumos.</p>
+ <label>Artículo<select id="v5-m-sku">${v5Select(V.data.items,sku)}</select></label><div id="v5-m-info" class="nota"></div>
+ <label>Tipo<select id="v5-m-tipo"><option>Entrada</option><option>Salida</option><option>Merma</option><option>Recuento</option><option>Ajuste +</option><option>Ajuste -</option><option>Traslado</option></select></label>
+ <label>Ubicación<select id="v5-m-loc"><option>ALM-01</option>${V.data.boxes.map(b=>`<option>${esc(b.id)}</option>`).join('')}</select></label>
+ <label id="v5-m-dest-label" hidden>Destino traslado<select id="v5-m-dest"><option>ALM-01</option>${V.data.boxes.map(b=>`<option>${esc(b.id)}</option>`).join('')}</select></label>
+ <label>Presentación<select id="v5-m-present"><option value="Base">Unidades base</option><option value="Compra">Paquete / presentación de compra</option></select></label>
+ <label>Cantidad / recuento físico<input type="number" min="0" step="1" inputmode="numeric" id="v5-m-qty" placeholder="0"></label>
+ <label>Motivo / referencia<input id="v5-m-motivo" placeholder="Ej. caja recibida, defectos…"></label><div id="v5-m-err" class="err"></div>
+ <button class="btn neg" data-act="v5-save-m">Guardar movimiento</button><button class="btn" data-act="cerrar-modal">Cancelar</button>`);
+ $('#v5-m-loc').value=V.moving.loc;v5MInfo();
+}
+function v5MInfo(){
+ const i=V.data?.items.find(i=>i.sku===$('#v5-m-sku')?.value);if(!i)return;
+ $('#v5-m-info').textContent='Físico '+v5num(i.fis)+' · disponible '+v5num(i.disp)+' · 1 paquete = '+i.factor+' '+i.unit+'.'+(i.fis===null?' Primero haz Recuento.':'');
+}
+async function v5GuardarMovimiento(){
+ if(V.busy||sinConexion())return;
+ const data={sku:$('#v5-m-sku').value,tipo:$('#v5-m-tipo').value,loc:$('#v5-m-loc').value,destino:$('#v5-m-dest').value,present:$('#v5-m-tipo').value==='Recuento'?'Base':$('#v5-m-present').value,qty:$('#v5-m-qty').value,motivo:$('#v5-m-motivo').value};
+ const sig=JSON.stringify(data);if(!V.request||V.request.sig!==sig)V.request={sig,id:'M'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)};
+ data.id=V.request.id;V.busy=true;const err=$('#v5-m-err');err.textContent='Guardando…';
+ try{const r=await v5Call('v5_movimiento',data);V.request=null;$('#modal').hidden=true;aviso(r.mensaje);}
+ catch(e){err.textContent=msgError(e)+' · Si la respuesta se perdió, reintenta sin modificar los datos para no duplicar.';return;}
+ finally{V.busy=false;}
+ await v5Load();
+}
+async function v5PlanOpen(ref,mode='',sugerir=false){
+ if(!ref){aviso('Selecciona el pedido.','err');return;}
+ if(!V.data){await v5Load();if(!V.data)return;}
+ try{const r=await v5Call('v5_plan',{ref,mode,sugerir});V.plan={ref,items:r.items||[],warnings:r.warnings||[],estado:r.estado,bloqueado:r.bloqueado,guardado:r.guardado,mode};v5PlanRender();}
+ catch(e){aviso(msgError(e),'err');}
+}
+function v5PlanRender(){
+ const p=V.plan,ins=V.data.items.filter(i=>i.tipo==='INS'),disabled=p.bloqueado||p.estado!=='ACTIVO';
+ v5Modal(`<h3>Insumos · ${esc(p.ref)}</h3><p class="nota">${p.estado==='HISTORICO'?'Histórico: no modifica inventario.':p.bloqueado?'Ya contabilizado: usa un ajuste documentado.':p.guardado?'Plan guardado. Revisa si hubo cambios.':'Confirma las cantidades realmente utilizadas.'}</p>
+ <label>Presentación de esferas (si corresponde)<select id="v5-mode"><option value="">Sin definir</option><option value="caja">Caja de hasta 12</option><option value="individual">Individual</option></select></label>
+ <button class="btn" data-act="v5-suggest" ${disabled?'disabled':''}>Recalcular sugerencias</button>
+ ${p.warnings.map(w=>`<div class="v5warn">${esc(w)}</div>`).join('')}
+ <div class="nota">Kraft, llaveros y componentes: agrega solo lo utilizado. Sustituye tarjeta normal por tarjeta personalizada si corresponde. Los BOR-* son provisionales de prueba.</div>
+ <div id="v5-plan-lines">${p.items.map((x,i)=>`<div class="v5planrow"><select class="v5-plan-sku" ${disabled?'disabled':''}>${v5Select(ins,x.sku)}</select><input class="v5-plan-qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(x.qty??'')}" ${disabled?'disabled':''}><button data-act="v5-plan-remove" data-i="${i}" ${disabled?'disabled':''}>✕</button></div>`).join('')}</div>
+ <button class="btn" data-act="v5-plan-add" ${disabled?'disabled':''}>+ Agregar insumo</button>
+ <label class="v5check"><input type="checkbox" id="v5-plan-confirm" ${disabled?'disabled':''}> Confirmo uso real, incluyendo opcionales y sustituciones (o ninguno si no corresponde).</label>
+ <div id="v5-plan-err" class="err"></div><button class="btn neg" data-act="v5-plan-save" ${disabled?'disabled':''}>Guardar plan</button><button class="btn" data-act="cerrar-modal">Cerrar</button>`);
+ $('#v5-mode').value=p.mode||'';
+}
+function v5ReadPlan(){return Array.from(document.querySelectorAll('.v5planrow')).map(r=>({sku:r.querySelector('.v5-plan-sku').value,qty:r.querySelector('.v5-plan-qty').value}));}
+async function v5PlanSave(){
+ if(V.busy||!V.plan)return;const err=$('#v5-plan-err');if(!$('#v5-plan-confirm').checked){err.textContent='Confirma los materiales utilizados.';return;}
+ const items=v5ReadPlan();if(items.some(x=>!x.sku||x.qty==='')){err.textContent='Completa o elimina las filas vacías.';return;}V.busy=true;
+ try{const r=await v5Call('v5_guardar_plan',{ref:V.plan.ref,items,confirmado:true});$('#modal').hidden=true;aviso(r.avisos?.length?'Plan guardado · '+r.avisos.join(' | '):'Plan de insumos guardado ✓',r.avisos?.length?'err':undefined);}
+ catch(e){err.textContent=msgError(e);return;}finally{V.busy=false;}
+ if(S.tab==='inventario')await v5Load();
+}
+async function v5Recon(){
+ if(V.busy)return;V.busy=true;
+ try{const r=await v5Call('v5_reconciliar');aviso(r.avisos?.length?'Revisa las observaciones de inventario.':'Inventario conciliado ✓',r.avisos?.length?'err':undefined);}
+ catch(e){aviso(msgError(e),'err');}finally{V.busy=false;}await v5Load();
+}
+function v5StopScan(){
+ V.scanActive=false;if(V.stream){V.stream.getTracks().forEach(t=>t.stop());V.stream=null;}
+ if(V.scanner){const s=V.scanner;V.scanner=null;try{s.stop().then(()=>s.clear()).catch(()=>{try{s.clear();}catch(e){}});}catch(e){}}
+}
+async function v5ResolveQR(t){
+ const qr=String(t||'').trim().toUpperCase();v5StopScan();if(!V.data){await v5Load();if(!V.data)return;}const b=V.data.boxes.find(b=>b.qr===qr||b.id===qr);
+ if(!b){aviso('QR desconocido; utiliza una etiqueta de prueba MRG5P.','err');return;}await v5Movimiento(b.sku,b.id);
+}
+function v5ScanModal(){
+ v5Modal(`<h3>Escanear caja</h3><div class="nota">Permite cámara. Si no funciona, escribe el ID impreso en la etiqueta.</div><div id="v5-reader"></div><video id="v5-video" playsinline muted hidden style="width:100%;border-radius:10px"></video><input id="v5-qr" placeholder="MRG5P:CAJA-NEC-NEG-01"><button class="btn neg" data-act="v5-camera">Activar cámara</button><button class="btn" data-act="v5-qr-manual">Abrir código escrito</button><button class="btn" data-act="cerrar-modal">Cerrar</button><div id="v5-scan-err" class="err"></div>`);
+}
+async function v5Camera(){
+ if(V.scanActive)return;V.scanActive=true;
+ try{
+  if('BarcodeDetector' in window){const formats=await BarcodeDetector.getSupportedFormats();if(formats.includes('qr_code')){
+   const detector=new BarcodeDetector({formats:['qr_code']}),v=$('#v5-video');V.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(!V.scanActive){v5StopScan();return;}v.hidden=false;v.srcObject=V.stream;await v.play();
+   const loop=async()=>{if(!V.scanActive)return;try{const codes=await detector.detect(v);if(codes.length){await v5ResolveQR(codes[0].rawValue);return;}}catch(e){}setTimeout(loop,250);};loop();return;
+  }}
+  if(!window.Html5Qrcode){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=ok;s.onerror=()=>no(Error('No se cargó el lector QR'));document.head.appendChild(s);});}
+  if(!V.scanActive)return;V.scanner=new Html5Qrcode('v5-reader');await V.scanner.start({facingMode:'environment'},{fps:8,qrbox:220},t=>{if(V.scanActive)v5ResolveQR(t);},()=>{});
+ }catch(e){v5StopScan();const el=$('#v5-scan-err');if(el)el.textContent='No se pudo abrir la cámara. Ingresa el código impreso. '+msgError(e);}
+}
+async function v5Mail(){if(V.busy)return;V.busy=true;try{const r=await v5Call('v5_informe',{confirmado:true});aviso(r.mensaje);}catch(e){aviso(msgError(e),'err');}finally{V.busy=false;}}
+function v5CancelModal(){const ref=$('#v5-pedido').value;if(!ref){aviso('Selecciona el pedido.','err');return;}v5Modal(`<h3>Cancelar seguimiento · ${esc(ref)}</h3><p>Solo libera reservas activas. No cambia rojo ni restaura artículos ya personalizados. No elimina el pedido de la hoja.</p><label>Motivo<input id="v5-cancel-why"></label><button class="btn neg" data-act="v5-cancel-confirm" data-ref="${esc(ref)}">Confirmar cancelación real</button><button class="btn" data-act="cerrar-modal">Volver</button>`);}
+async function v5Cancel(ref){if(V.busy)return;const motivo=$('#v5-cancel-why').value;V.busy=true;try{const r=await v5Call('v5_cancelar',{ref,motivo,confirmado:true});$('#modal').hidden=true;aviso(r.mensaje);}catch(e){aviso(msgError(e),'err');}finally{V.busy=false;}await v5Load();}
+
+/* ================= EVENTOS ================= */
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const act=el.dataset.act;
+  if(act==='abrir'){ if(e.target.closest('button,a')) return; abrirDetalle(el.dataset.id); return; }
+  e.stopPropagation();
+  switch(act){
+    case 'login': return hacerLogin();
+    case 'guardar-nombre': if(await guardarNombre($('#nm').value,'#nm-err')) await arrancarApp(); return;
+    case 'en-proceso': return marcarEnProceso(el.dataset.id);
+    case 'avanzar': return confirmar(el,()=>avanzar(el.dataset.id));
+    case 'sync': return actualizarDesdeHoja();
+    case 'sync-menu': $('#modal').hidden=true; return actualizarDesdeHoja();
+    case 'refresh': try{ await cargar(); renderTodo(); aviso(S.offline?'Sigues sin conexión.':'Actualizado ✓',S.offline?'err':''); }catch(x){ aviso(msgError(x),'err'); } return;
+    case 'menu': return abrirMenu();
+    case 'cerrar-modal': v5StopScan(); $('#modal').hidden=true; return;
+    case 'cambiar-nombre': if(await guardarNombre($('#mi-nombre').value)){ aviso('Nombre guardado ✓'); $('#modal').hidden=true; renderTodo(); } return;
+    case 'exportar': return exportar();
+    case 'cerrar-sesion': v5StopScan(); V.data=null; V.plan=null; V.request=null; $('#modal').hidden=true; if(canal) sb.removeChannel(canal); canal=null; await sb.auth.signOut({scope:'local'}); S.user=null; S.perfil=null; S.pedidos=[]; try{localStorage.removeItem('mrgifts_v5p_snap');}catch(x){} pantallaLogin(); return;
+    case 'tab': S.tab=el.dataset.tab; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));
+      $('#v-pedidos').hidden=S.tab!=='pedidos'; $('#v-calendario').hidden=S.tab!=='calendario'; $('#v-inventario').hidden=S.tab!=='inventario'; if(S.tab==='calendario') renderCalendario(); if(S.tab==='inventario'){v5Shell(); v5Load();} return;
+    case 'v5-load': return v5Load();
+    case 'v5-reconcile': return v5Recon();
+    case 'v5-mov': return v5Movimiento();
+    case 'v5-item': return v5Movimiento(el.dataset.sku);
+    case 'v5-box': return v5ResolveQR(el.dataset.qr);
+    case 'v5-scan': return v5ScanModal();
+    case 'v5-camera': return v5Camera();
+    case 'v5-qr-manual': return v5ResolveQR($('#v5-qr').value);
+    case 'v5-save-m': return confirmar(el,()=>v5GuardarMovimiento());
+    case 'v5-plan-open': return v5PlanOpen(el.dataset.ref);
+    case 'v5-plan-select': return v5PlanOpen($('#v5-pedido').value);
+    case 'v5-suggest': return v5PlanOpen(V.plan.ref,$('#v5-mode').value,true);
+    case 'v5-plan-add': V.plan.mode=$('#v5-mode').value;V.plan.items=v5ReadPlan();V.plan.items.push({sku:'',qty:''});return v5PlanRender();
+    case 'v5-plan-remove': V.plan.mode=$('#v5-mode').value;V.plan.items=v5ReadPlan();V.plan.items.splice(Number(el.dataset.i),1);return v5PlanRender();
+    case 'v5-plan-save': return v5PlanSave();
+    case 'v5-mail': return confirmar(el,()=>v5Mail());
+    case 'v5-sheet': if(V.data?.url)window.open(V.data.url,'_blank','noopener');else aviso('Actualiza el inventario.','err');return;
+    case 'v5-cancel': return v5CancelModal();
+    case 'v5-cancel-confirm': return confirmar(el,()=>v5Cancel(el.dataset.ref));
+    case 'chip': S.estado=el.dataset.e; return renderLista();
+    case 'copiar-grupo': { aviso('Copiar datos al grupo real está desactivado en la prueba.','err'); return; const p=S.pedidos.find(x=>x.id===el.dataset.id); if(!p) return; const ok=await copiarTexto(textoGrupo(p)); aviso(ok?'Datos copiados ✓':'No se pudo copiar. Mantén presionado el texto y cópialo.',ok?undefined:'err'); return; }
+    case 'foto-grupo': return fotoGrupo(el.dataset.id);
+    case 'compartir-grupo': return compartirGrupo();
+    case 'ver-alertas': return mostrarAlertasHoja(S.alertasHoja);
+    case 'dia-sem': S.semSel=el.dataset.d; return renderCalendario();
+    case 'dia': S.diaSel=el.dataset.f; return renderCalendario();
+    case 'cal-mes': { let m=S.calM+Number(el.dataset.d), y=S.calY; if(m<1){m=12;y--;} if(m>12){m=1;y++;} S.calM=m; S.calY=y; return renderCalendario(); }
+    case 'cerrar': return cerrarDetalle();
+    case 'foto': return elegirFoto(el.dataset.id,el.dataset.tipo,!!el.dataset.cam);
+    case 'quitar-foto': return confirmar(el,()=>quitarFoto(el.dataset.id,el.dataset.tipo));
+    case 'ver-foto': return verFoto(el.dataset.ruta);
+    case 'cerrar-visor': { const v=$('#visor'); if(v) v.remove(); return; }
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='v5-q'){V.filter=e.target.value;v5StockRender();}
+  if(e.target.id==='q'){ clearTimeout(tFiltro); const v=e.target.value; tFiltro=setTimeout(()=>{ S.q=v; renderLista(); },180); }
+  if(e.target.id==='qc'){ clearTimeout(tFiltro); const v=e.target.value; tFiltro=setTimeout(()=>{ S.qc=v; renderCalendario(); },180); }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='v5-tipo'){V.tipo=e.target.value;v5StockRender();}
+  if(e.target.id==='v5-only'){V.only=e.target.checked;v5StockRender();}
+  if(e.target.id==='v5-m-sku'){const i=V.data?.items.find(i=>i.sku===e.target.value);if(i)$('#v5-m-loc').value=i.loc;v5MInfo();}
+  if(e.target.id==='v5-m-tipo'){$('#v5-m-dest-label').hidden=e.target.value!=='Traslado';}
+  if(e.target.id==='f-dest'){ S.destino=e.target.value; renderLista(); }
+  if(e.target.id==='f-dest-c'){ S.destc=e.target.value; renderCalendario(); }
+  if(e.target.id==='est-man'){ const id=e.target.dataset.id, v=e.target.value; const p=S.pedidos.find(x=>x.id===id);
+    if(p&&v!==p.estado) cambiarEstado(id,v,null); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&($('#lg-pass')===document.activeElement||$('#lg-mail')===document.activeElement)) hacerLogin(); });
+window.addEventListener('online',()=>{ if(S.user) programarRecarga(); });
+window.addEventListener('offline',()=>{ if(S.user){ S.offline=true; renderCab(); } });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.user&&$('#cab')){ programarRecarga(); setTimeout(()=>autoRevisar(),1500); } });
+
+/* ================= ARRANQUE ================= */
+async function hacerLogin(){
+  const mail=($('#lg-mail').value||'').trim(), pass=$('#lg-pass').value||'', err=$('#lg-err');
+  if(!mail||!pass){ err.textContent='Escribe tu correo y tu contraseña.'; return; }
+  err.textContent='Entrando…';
+  const r=await sb.auth.signInWithPassword({email:mail,password:pass});
+  if(r.error){ err.textContent=/invalid login|credentials/i.test(r.error.message)?'Correo o contraseña incorrectos.':msgError(r.error); return; }
+  S.user=r.data.user; await entrar();
+}
+async function entrar(){
+  $('#app').innerHTML='<div class="cargando">Cargando…</div>';
+  try{
+    const r=await sb.from('v5p_perfiles').select('id,nombre').eq('id',S.user.id).maybeSingle();
+    if(r.error) throw r.error;
+    if(!r.data){ pantallaNombre(); return; }
+    S.perfil=r.data; await arrancarApp();
+  }catch(e){
+    const snap=leerSnap();
+    if(snap && !navigator.onLine){ S.perfil={id:S.user.id,nombre:'(sin conexión)'}; await arrancarApp(); }
+    else pantallaLogin(msgError(e));
+  }
+}
+async function arrancarApp(){
+  armarCascaron();
+  try{ await cargar(); }catch(e){ aviso(msgError(e),'err'); }
+  renderTodo(); suscribir(); iniciarAuto();
+}
+async function iniciar(){
+  if(!window.supabase){
+    $('#app').innerHTML='<div class="cargando">No se pudo cargar la aplicación.<br>Conéctate a internet una vez y vuelve a abrirla.</div>'; return;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'mrgifts-v5p-auth'}});
+  sb.auth.onAuthStateChange((ev)=>{ if(ev==='SIGNED_OUT' && S.user){ S.user=null; setTimeout(()=>pantallaLogin('Tu sesión terminó. Entra de nuevo.'),0); } });
+  const r=await sb.auth.getSession();
+  S.user=r.data&&r.data.session?r.data.session.user:null;
+  if(S.user) await entrar(); else pantallaLogin();
+}
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+iniciar();
+})();
+</script>
+</body>
+</html>
